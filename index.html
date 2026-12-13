@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OB/GYN & IVF Clinic OS — Flagship Clinical Suite</title>
+  <title>OB/GYN & IVF Clinic OS — Clinical Management Suite</title>
 
   <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,9 +18,7 @@
         extend: {
           fontFamily: { sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'] },
           colors: {
-            navy: { 950: '#090E1A', 900: '#0F172A', 800: '#1E293B', 700: '#334155' },
-            emeraldBrand: { 50: '#ECFDF5', 100: '#D1FAE5', 600: '#059669', 700: '#047857' },
-            goldBrand: { 50: '#FFFBEB', 100: '#FEF3C7', 500: '#D97706', 600: '#B45309' }
+            navy: { 950: '#090E1A', 900: '#0F172A', 800: '#1E293B', 700: '#334155' }
           }
         }
       }
@@ -37,7 +35,7 @@
     body { background: #F8FAFC; color: #0F172A; -webkit-font-smoothing: antialiased; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .glass-bar { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .glass-bar { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
     /* Print Engine */
     #printArea { display: none; }
@@ -68,7 +66,7 @@
         </div>
         <div>
           <h1 class="text-[15px] font-bold text-white tracking-tight leading-tight">OB/GYN & IVF OS</h1>
-          <p id="sidebarClinicName" class="text-[11px] text-slate-400 truncate max-w-[155px]">Executive Clinical Suite</p>
+          <p id="sidebarClinicName" class="text-[11px] text-slate-400 truncate max-w-[155px]">Clinical Management Suite</p>
         </div>
       </div>
       <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
@@ -98,14 +96,6 @@
       </button>
       <button onclick="openBackupModal()" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white transition-all">
         <i data-lucide="hard-drive-download" class="w-4 h-4 text-sky-400"></i> Backup & Restore
-      </button>
-
-      <div class="px-3 pt-5 pb-2 text-[10px] font-bold uppercase tracking-widest text-slate-500">Demo Controls</div>
-      <button onclick="loadDemoPatients(true)" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-amber-300 hover:bg-amber-500/10 transition-all">
-        <i data-lucide="sparkles" class="w-4 h-4"></i> Load 3 Demo Patients
-      </button>
-      <button onclick="clearDemoPatients()" class="w-full flex items-center gap-3 px-3.5 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-rose-500/10 transition-all">
-        <i data-lucide="trash-2" class="w-4 h-4"></i> Clear Demo Data
       </button>
     </nav>
 
@@ -254,16 +244,16 @@
     <div class="p-6 space-y-4">
       <input type="hidden" id="pmId" />
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Patient Full Name *</label><input id="pmName" placeholder="e.g., Priya Deshmukh" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:border-emerald-600 outline-none" /></div>
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Age (Years) *</label><input type="number" id="pmAge" placeholder="30" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:border-emerald-600 outline-none" /></div>
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Phone (WhatsApp) *</label><input id="pmPhone" placeholder="9822012345" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:border-emerald-600 outline-none" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Patient Full Name *</label><input id="pmName" placeholder="Patient full name" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:border-emerald-600 outline-none" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Age (Years) *</label><input type="number" id="pmAge" placeholder="Age" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:border-emerald-600 outline-none" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Phone (WhatsApp) *</label><input id="pmPhone" placeholder="10-digit mobile number" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl focus:border-emerald-600 outline-none" /></div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Blood Group</label>
           <select id="pmBlood" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl bg-white outline-none">
             <option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
           </select>
         </div>
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Partner / Husband Name</label><input id="pmPartner" placeholder="e.g., Rohan Deshmukh" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl outline-none" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Partner / Husband Name</label><input id="pmPartner" placeholder="Partner name" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl outline-none" /></div>
         <div><label class="block text-xs font-semibold text-slate-700 mb-1">Couple / Case ID</label><input id="pmCoupleId" placeholder="Auto-generated if blank" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl outline-none" /></div>
         <div><label class="block text-xs font-semibold text-slate-700 mb-1">Obstetric Formula (G_P_L_A_)</label><input id="pmObs" placeholder="e.g., G2P1L1A0" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl outline-none" /></div>
         <div>
@@ -275,7 +265,7 @@
           </select>
         </div>
         <div><label class="block text-xs font-semibold text-slate-700 mb-1">Next Follow-up / Scan Date</label><input type="date" id="pmNextFollowup" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl outline-none" /></div>
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Next Action Label (for Today's Radar)</label><input id="pmNextAction" placeholder="e.g., Growth Scan / Trigger Shot" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl outline-none" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Next Action Label (for Today's Radar)</label><input id="pmNextAction" placeholder="e.g., NT Scan / Trigger Shot" class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl outline-none" /></div>
       </div>
 
       <div>
@@ -303,20 +293,20 @@
       <button onclick="closeModal('settingsModal')" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
     <div class="p-6 space-y-3.5">
-      <p class="text-xs text-slate-500">Auto-stamped on all printed Prescriptions, Case Summaries, Receipts, PCPNDT Form F, ART Consents, and WhatsApp headers.</p>
+      <p class="text-xs text-slate-500">Enter your clinic details once. They will be auto-stamped on all printed Prescriptions, Case Summaries, Receipts, Consent Forms, and WhatsApp headers.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Doctor Name</label><input id="setDocName" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Degree / Qualification</label><input id="setDegree" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Reg. No. (MMC / NMC)</label><input id="setRegNo" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Clinic / IVF Center Name</label><input id="setClinicName" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Clinic Phone</label><input id="setPhone" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
-        <div><label class="block text-xs font-semibold text-slate-700 mb-1">PCPNDT / ART Reg. No.</label><input id="setPcpndt" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Doctor Name *</label><input id="setDocName" placeholder="Dr. Full Name" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Degree / Qualification</label><input id="setDegree" placeholder="MBBS, MS (OBGYN), Fellowship in IVF" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Reg. No. (MMC / NMC)</label><input id="setRegNo" placeholder="Medical Council Reg. No." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Clinic / IVF Center Name *</label><input id="setClinicName" placeholder="Your Clinic / Hospital Name" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">Clinic Phone</label><input id="setPhone" placeholder="+91 98XXXXXXXX" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
+        <div><label class="block text-xs font-semibold text-slate-700 mb-1">PCPNDT / ART Reg. No.</label><input id="setPcpndt" placeholder="PCPNDT / ART Registration No." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
       </div>
-      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Clinic Address</label><textarea id="setAddress" rows="2" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea></div>
+      <div><label class="block text-xs font-semibold text-slate-700 mb-1">Clinic Address</label><textarea id="setAddress" rows="2" placeholder="Full clinic address & timings" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea></div>
     </div>
     <div class="px-6 py-4 border-t border-slate-100 flex justify-end gap-2 bg-slate-50">
       <button onclick="closeModal('settingsModal')" class="px-4 py-2 text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-xl">Cancel</button>
-      <button onclick="saveClinicSettings()" class="px-5 py-2 text-xs font-bold text-white bg-emerald-600 rounded-xl hover:bg-emerald-700">Save Settings</button>
+      <button onclick="saveClinicSettings()" class="px-5 py-2 text-xs font-bold text-white bg-emerald-600 rounded-xl hover:bg-emerald-700">Save Clinic Settings</button>
     </div>
   </div>
 </div>
@@ -387,22 +377,21 @@
 /* ==========================================================================
    1. CONFIGURATION, TEMPLATES & STORAGE ENGINE (IndexedDB + localStorage)
    ========================================================================== */
-const DB_NAME = "OBGYN_IVF_Clinic_OS_Flagship_v2";
+const DB_NAME = "OBGYN_IVF_Clinic_OS_Prod_v1";
 const DB_VERSION = 1;
-const LS_PATIENTS = "obgyn_flagship_patients_v2";
-const LS_SETTINGS = "obgyn_flagship_settings_v2";
-const LS_DEMO_INIT = "obgyn_flagship_demo_initialized_v2";
+const LS_PATIENTS = "obgyn_prod_patients_v1";
+const LS_SETTINGS = "obgyn_prod_settings_v1";
 
 const RISK_TAGS = ["GDM", "PIH", "Low Hb", "Rh-Negative", "Prev. LSCS", "DOR", "PCOS", "Twins"];
 
-const DEFAULT_SETTINGS = {
-  doctorName: "Dr. Aditi Deshpande",
-  degree: "MBBS, MS (OBGYN), Fellowship in IVF & Reproductive Medicine",
-  regNo: "MMC-2015/04/2891",
-  clinicName: "Aurelia Women's & IVF Center",
-  phone: "+91 98220 11223",
-  pcpndtNo: "MH/PUN/PCPNDT/2024/0892",
-  address: "Suite 302, Medical Plaza, Baner Road, Pune, Maharashtra 411045"
+const EMPTY_SETTINGS = {
+  doctorName: "",
+  degree: "",
+  regNo: "",
+  clinicName: "",
+  phone: "",
+  pcpndtNo: "",
+  address: ""
 };
 
 const ANC_MILESTONES_DEFAULT = [
@@ -477,12 +466,12 @@ const Storage = {
     });
   },
   async getSettings() {
-    if (this.fallback) return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(LS_SETTINGS) || "{}") };
+    if (this.fallback) return { ...EMPTY_SETTINGS, ...JSON.parse(localStorage.getItem(LS_SETTINGS) || "{}") };
     return new Promise((resolve) => {
       const tx = this.db.transaction("settings", "readonly");
       const req = tx.objectStore("settings").get("clinic");
-      req.onsuccess = () => resolve({ ...DEFAULT_SETTINGS, ...(req.result ? req.result.value : {}) });
-      req.onerror = () => resolve({ ...DEFAULT_SETTINGS });
+      req.onsuccess = () => resolve({ ...EMPTY_SETTINGS, ...(req.result ? req.result.value : {}) });
+      req.onerror = () => resolve({ ...EMPTY_SETTINGS });
     });
   },
   async saveSettings(s) {
@@ -500,7 +489,7 @@ const Storage = {
    ========================================================================== */
 const State = {
   patients: [],
-  settings: { ...DEFAULT_SETTINGS },
+  settings: { ...EMPTY_SETTINGS },
   view: "dashboard",
   activePatientId: null,
   activeTab: "timeline",
@@ -510,6 +499,18 @@ const State = {
   selectedRisks: [],
   chartInstance: null
 };
+
+function getDisplayClinicName() {
+  return State.settings.clinicName.trim() || "OB/GYN & IVF Clinical Suite";
+}
+
+function getDisplayDoctorName() {
+  return State.settings.doctorName.trim() || "Welcome, Doctor";
+}
+
+function isClinicConfigured() {
+  return Boolean(State.settings.doctorName.trim() || State.settings.clinicName.trim());
+}
 
 function todayISO(offsetDays = 0) {
   const d = new Date();
@@ -658,7 +659,7 @@ function updateNavStyles() {
 }
 
 function render() {
-  document.getElementById("sidebarClinicName").textContent = State.settings.clinicName;
+  document.getElementById("sidebarClinicName").textContent = getDisplayClinicName();
   document.getElementById("patientCountBadge").textContent = `${State.patients.length} files`;
   updateNavStyles();
 
@@ -685,7 +686,6 @@ function renderDashboard() {
     return a && a.daysToEdd >= -7 && a.daysToEdd <= 30;
   });
 
-  // Cryo Storage & Renewals Due (within 45 days or overdue)
   let totalCryoStraws = 0, renewalsDue = 0;
   State.patients.forEach(p => {
     (p.ivf?.cryo || []).forEach(c => {
@@ -694,9 +694,8 @@ function renderDashboard() {
     });
   });
 
-  // Action Radar: today's queue + overdue follow-ups + cryo renewals due
   const radarPatients = State.patients.filter(p => p.nextFollowup && p.nextFollowup <= todayISO(1));
-  const hasDemo = State.patients.some(p => p.isDemo);
+  const configured = isClinicConfigured();
 
   return `
     <!-- Executive Hero Header -->
@@ -704,14 +703,21 @@ function renderDashboard() {
       <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-300 mb-1">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> ${esc(State.settings.clinicName)}
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> ${esc(getDisplayClinicName())}
           </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${esc(State.settings.doctorName)}</h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">${fmtDate(today)} • ${State.patients.length} Active Clinic Records</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${esc(getDisplayDoctorName())}</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+            ${fmtDate(today)} • ${State.patients.length} Active Clinic Records
+            ${!configured ? ` • <span class="text-amber-200">Configure clinic header for Rx & forms</span>` : ""}
+          </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          ${hasDemo ? `<button onclick="clearDemoPatients()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 text-rose-200 border border-rose-400/30 hover:bg-rose-500/30 transition">Clear Demo Data</button>` : `<button onclick="loadDemoPatients(true)" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30 hover:bg-amber-500/30 transition">✨ Load Demo Data</button>`}
-          <button onclick="openPatientModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition">+ Register Patient</button>
+          <button onclick="openSettingsModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold ${configured ? 'bg-white/10 text-slate-200 border border-white/15 hover:bg-white/20' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40 hover:bg-amber-500/30'} transition">
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i> ${configured ? "Clinic Header" : "Setup Clinic Header"}
+          </button>
+          <button onclick="openPatientModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition">
+            <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Register Patient
+          </button>
         </div>
       </div>
     </div>
@@ -797,7 +803,14 @@ function renderDashboard() {
                 </div>
               </div>
             `;
-          }).join("") : `<div class="p-8 text-center text-xs text-slate-500">No urgent actions scheduled for today.</div>`}
+          }).join("") : `
+            <div class="p-8 text-center">
+              <p class="text-xs text-slate-500 mb-3">No appointments or scans scheduled for today yet.</p>
+              <button onclick="openPatientModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Register Patient
+              </button>
+            </div>
+          `}
         </div>
       </div>
 
@@ -823,7 +836,7 @@ function renderDashboard() {
                 </div>
               </div>
             `;
-          }).join("") || `<div class="text-xs text-slate-400 text-center py-6">No high-risk flags recorded.</div>`}
+          }).join("") || `<div class="text-xs text-slate-400 text-center py-8">High-risk ANC & IVF cases will appear here automatically.</div>`}
         </div>
       </div>
     </div>
@@ -873,7 +886,7 @@ function renderPatientsDirectory() {
                 <td class="px-4 py-3 font-medium">${fmtDate(p.nextFollowup)}</td>
               </tr>
             `;
-          }).join("") : `<tr><td colspan="7" class="p-8 text-center text-slate-400">No patient records yet.</td></tr>`}
+          }).join("") : `<tr><td colspan="7" class="p-8 text-center text-slate-400">No patient records yet. Tap <strong>+ New Patient</strong> to register your first patient.</td></tr>`}
         </tbody>
       </table>
     </div>
@@ -1029,7 +1042,7 @@ function renderTabANC(p) {
     </div>
 
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 font-bold text-sm text-slate-900">🇮🇳 Indian OB/GYN ANC Milestones Tracker</div>
+      <div class="px-5 py-4 border-b border-slate-100 font-bold text-sm text-slate-900">🇮🇳 OB/GYN ANC Milestones Tracker</div>
       <div class="divide-y divide-slate-100">
         ${(anc.milestones || ANC_MILESTONES_DEFAULT).map((m, i) => `
           <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-3">
@@ -1069,7 +1082,6 @@ function renderTabIVF(p) {
   const f = ivf.female || {}, m = ivf.male || {};
 
   return `
-    <!-- Couple Baseline Workup -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <h3 class="text-sm font-bold text-slate-900 mb-3">👩 Female Baseline Workup</h3>
@@ -1263,7 +1275,7 @@ function renderTabRx(p) {
 
       <div class="flex flex-wrap gap-2.5 pt-2">
         <button onclick="saveVisitEntry(false)" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">💾 Save Visit to Timeline</button>
-        <button onclick="saveVisitEntry(true)" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm">🖨️ Print Luxury Clinic-Branded Rx PDF</button>
+        <button onclick="saveVisitEntry(true)" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm">🖨️ Print Clinic-Branded Rx PDF</button>
       </div>
     </div>
   `;
@@ -1420,17 +1432,19 @@ async function deletePaymentEntry(i) {
    ========================================================================== */
 function clinicPrintHeader() {
   const s = State.settings;
+  const clinicTitle = s.clinicName.trim() || "OB/GYN & IVF Clinic";
+  const docTitle = s.doctorName.trim() || "Consulting Obstetrician & Gynecologist";
   return `
     <div style="border-bottom:2px solid #0F172A; padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:flex-start;">
       <div>
-        <div style="font-size:20px; font-weight:800; color:#0F172A;">${esc(s.clinicName)}</div>
-        <div style="font-size:14px; font-weight:700; color:#059669;">${esc(s.doctorName)}</div>
-        <div style="font-size:11.5px; color:#334155;">${esc(s.degree)}</div>
-        <div style="font-size:11px; color:#475569;">Reg. No.: ${esc(s.regNo)} | PCPNDT/ART: ${esc(s.pcpndtNo || "—")}</div>
+        <div style="font-size:20px; font-weight:800; color:#0F172A;">${esc(clinicTitle)}</div>
+        <div style="font-size:14px; font-weight:700; color:#059669;">${esc(docTitle)}</div>
+        ${s.degree ? `<div style="font-size:11.5px; color:#334155;">${esc(s.degree)}</div>` : ""}
+        <div style="font-size:11px; color:#475569;">${s.regNo ? `Reg. No.: ${esc(s.regNo)}` : ""} ${s.pcpndtNo ? `| PCPNDT/ART: ${esc(s.pcpndtNo)}` : ""}</div>
       </div>
       <div style="text-align:right; font-size:11.5px; color:#334155; max-width:260px;">
         <div>${esc(s.address)}</div>
-        <div style="margin-top:4px;"><strong>Ph:</strong> ${esc(s.phone)}</div>
+        ${s.phone ? `<div style="margin-top:4px;"><strong>Ph:</strong> ${esc(s.phone)}</div>` : ""}
       </div>
     </div>
   `;
@@ -1450,7 +1464,7 @@ function printVisitRx(visitId) {
     ${v.usg ? `<div style="margin-bottom:12px;"><strong>USG / Clinical Findings:</strong> ${esc(v.usg)}</div>` : ""}
     <div style="margin:18px 0 24px;"><div style="font-size:18px; font-weight:800; margin-bottom:8px;">Rx</div><div style="white-space:pre-line; line-height:1.75; font-size:13px;">${esc(v.rx)}</div></div>
     ${v.nextFollowup ? `<div style="font-weight:700;">Next Follow-up: ${fmtDate(v.nextFollowup)}</div>` : ""}
-    <div style="margin-top:48px; text-align:right;"><div style="font-weight:700;">${esc(State.settings.doctorName)}</div><div style="font-size:11px; color:#475569;">${esc(State.settings.degree)}</div></div>
+    <div style="margin-top:48px; text-align:right;"><div style="font-weight:700;">${esc(State.settings.doctorName || "Authorized Signature")}</div><div style="font-size:11px; color:#475569;">${esc(State.settings.degree)}</div></div>
   `;
   window.print();
 }
@@ -1466,13 +1480,15 @@ function printCaseSummary() {
       <strong>High-Risk Factors:</strong> ${(p.risks || []).join(", ") || "None"} ${anc ? `<br/><strong>LMP:</strong> ${fmtDate(p.anc.lmp)} | <strong>EDD:</strong> ${anc.eddFormatted} | <strong>GA:</strong> ${anc.gaText}` : ""}
     </div>
     ${lastV ? `<div style="margin-bottom:14px;"><strong>Latest Visit (${fmtDate(lastV.date)}):</strong> ${esc(lastV.diagnosis)}<br/><strong>Vitals:</strong> BP ${esc(lastV.bp||"—")}, Wt ${esc(lastV.weight||"—")}kg, Hb ${esc(lastV.hb||"—")}<br/><strong>USG/Note:</strong> ${esc(lastV.usg||"—")}<br/><strong>Current Rx:</strong><div style="white-space:pre-line; margin-top:4px;">${esc(lastV.rx||"—")}</div></div>` : ""}
-    <div style="margin-top:42px; text-align:right; font-weight:700;">${esc(State.settings.doctorName)}</div>
+    <div style="margin-top:42px; text-align:right; font-weight:700;">${esc(State.settings.doctorName || "Authorized Signature")}</div>
   `;
   window.print();
 }
 
 function printLegalForm(type) {
   const p = getActivePatient(), s = State.settings, anc = calcPregnancy(p.anc?.lmp);
+  const docLabel = s.doctorName || "Doctor";
+  const clinicLabel = s.clinicName || "Clinic";
   let body = "";
   if (type === "pcpndt") {
     body = `
@@ -1483,13 +1499,13 @@ function printLegalForm(type) {
         <tr><td style="border:1px solid #94A3B8; padding:8px;"><strong>Phone:</strong> ${esc(p.phone)}</td><td style="border:1px solid #94A3B8; padding:8px;"><strong>Date of USG:</strong> ${fmtDate(todayISO())}</td></tr>
         <tr><td colspan="2" style="border:1px solid #94A3B8; padding:8px;"><strong>Indication for Ultrasound:</strong> Routine Antenatal / Viability / NT / Anomaly / Growth Assessment</td></tr>
       </table>
-      <p style="font-size:12px; line-height:1.6; margin-bottom:24px;"><strong>DECLARATION OF PREGNANT WOMAN:</strong> I, ${esc(p.name)}, declare that by undergoing ultrasonography I do not want to know the sex of my fetus.<br/><br/><strong>DECLARATION OF DOCTOR:</strong> I, ${esc(s.doctorName)}, declare that while conducting ultrasonography on ${esc(p.name)}, I have neither detected nor disclosed the sex of her fetus to anybody in any manner.</p>
+      <p style="font-size:12px; line-height:1.6; margin-bottom:24px;"><strong>DECLARATION OF PREGNANT WOMAN:</strong> I, ${esc(p.name)}, declare that by undergoing ultrasonography I do not want to know the sex of my fetus.<br/><br/><strong>DECLARATION OF DOCTOR:</strong> I, ${esc(docLabel)}, declare that while conducting ultrasonography on ${esc(p.name)}, I have neither detected nor disclosed the sex of her fetus to anybody in any manner.</p>
       <div style="display:flex; justify-content:space-between; margin-top:44px;"><div>Patient Signature: ______________________</div><div>Doctor Signature & Stamp: ______________________</div></div>
     `;
   } else if (type === "art") {
     body = `
       <h2 style="text-align:center; font-size:16px; font-weight:800; margin-bottom:14px;">ART ACT 2021 — INFORMED CONSENT FOR IVF / ICSI & CRYOPRESERVATION</h2>
-      <p style="font-size:12.5px; line-height:1.7; margin-bottom:14px;">We, <strong>${esc(p.name)}</strong> (Age: ${p.age}y) and <strong>${esc(p.partner || "Partner")}</strong> (Couple ID: ${esc(p.coupleId || p.id)}), hereby give our voluntary, informed consent to ${esc(s.doctorName)} at ${esc(s.clinicName)} to perform Controlled Ovarian Stimulation, Oocyte Retrieval (OPU), IVF/ICSI fertilization, Embryo Transfer, and Cryopreservation of surplus viable embryos/gametes.</p>
+      <p style="font-size:12.5px; line-height:1.7; margin-bottom:14px;">We, <strong>${esc(p.name)}</strong> (Age: ${p.age}y) and <strong>${esc(p.partner || "Partner")}</strong> (Couple ID: ${esc(p.coupleId || p.id)}), hereby give our voluntary, informed consent to ${esc(docLabel)} at ${esc(clinicLabel)} to perform Controlled Ovarian Stimulation, Oocyte Retrieval (OPU), IVF/ICSI fertilization, Embryo Transfer, and Cryopreservation of surplus viable embryos/gametes.</p>
       <ul style="font-size:12px; line-height:1.7; margin-left:18px; margin-bottom:20px;">
         <li>We have been counselled regarding success rates, risk of OHSS, multiple pregnancy, procedural risks, and financial package terms.</li>
         <li>We understand that frozen embryos/gametes are stored subject to annual cryo-storage renewal under ART Act guidelines.</li>
@@ -1507,7 +1523,7 @@ function printLegalForm(type) {
         <li>[ ] Hb & Blood Group verified; Anti-D planned if Rh-Negative</li>
         <li>[ ] Post-MTP contraception counselling documented</li>
       </ul>
-      <div style="display:flex; justify-content:space-between; margin-top:44px;"><div>Patient Consent Signature: _______________</div><div>RMP Signature (${esc(s.doctorName)}): _______________</div></div>
+      <div style="display:flex; justify-content:space-between; margin-top:44px;"><div>Patient Consent Signature: _______________</div><div>RMP Signature (${esc(docLabel)}): _______________</div></div>
     `;
   }
   document.getElementById("printArea").innerHTML = clinicPrintHeader() + body;
@@ -1534,7 +1550,7 @@ function printReceipt() {
       <div style="color:#059669;"><strong>Total Paid:</strong> ₹ ${paid.toLocaleString("en-IN")}</div>
       <div style="color:#B45309;"><strong>Balance Due:</strong> ₹ ${bal.toLocaleString("en-IN")}</div>
     </div>
-    <div style="margin-top:44px; text-align:right; font-weight:700;">Authorized Signatory — ${esc(State.settings.clinicName)}</div>
+    <div style="margin-top:44px; text-align:right; font-weight:700;">Authorized Signatory — ${esc(getDisplayClinicName())}</div>
   `;
   window.print();
 }
@@ -1563,22 +1579,26 @@ function applyWaTemplate(type) {
   State.waTemplate = type;
   const p = State.patients.find(x => x.id === State.waPatientId);
   if (!p) return;
-  const s = State.settings, nextDt = fmtDate(p.nextFollowup), lastV = (p.visits || [])[0];
+  const s = State.settings;
+  const cName = getDisplayClinicName();
+  const dName = s.doctorName.trim() ? ` (${s.doctorName.trim()})` : "";
+  const phLine = s.phone.trim() ? `\nPh: ${s.phone.trim()}` : "";
+  const nextDt = fmtDate(p.nextFollowup), lastV = (p.visits || [])[0];
   const tpl = {
     en: {
-      followup: `Hello ${p.name},\n\nReminder from ${s.clinicName} (${s.doctorName}) for your upcoming ${p.nextAction || "follow-up / ultrasound scan"} on ${nextDt}.\nPlease bring your previous reports.\nPh: ${s.phone}`,
-      ivf: `Hello ${p.name},\n\nImportant IVF Cycle Reminder from ${s.clinicName}:\nScheduled: ${p.nextAction || "Trigger Injection / Follicular Study"} on ${nextDt}.\nPlease follow the exact timing advised.\nPh: ${s.phone}`,
-      summary: `Hello ${p.name},\n\nVisit Summary from ${s.clinicName} (${s.doctorName}):\nDiagnosis: ${lastV?.diagnosis || "Follow-up"}\n\nRx:\n${lastV?.rx || "Continue advised medications."}\n\nNext Visit: ${nextDt}`
+      followup: `Hello ${p.name},\n\nReminder from ${cName}${dName} for your upcoming ${p.nextAction || "follow-up / ultrasound scan"} on ${nextDt}.\nPlease bring your previous reports.${phLine}`,
+      ivf: `Hello ${p.name},\n\nImportant IVF Cycle Reminder from ${cName}:\nScheduled: ${p.nextAction || "Trigger Injection / Follicular Study"} on ${nextDt}.\nPlease follow the exact timing advised.${phLine}`,
+      summary: `Hello ${p.name},\n\nVisit Summary from ${cName}${dName}:\nDiagnosis: ${lastV?.diagnosis || "Follow-up"}\n\nRx:\n${lastV?.rx || "Continue advised medications."}\n\nNext Visit: ${nextDt}`
     },
     mr: {
-      followup: `नमस्कार ${p.name},\n\n${s.clinicName} (${s.doctorName}) तर्फे आठवण: तुमची पुढील तपासणी / सोनोग्राफी दिनांक ${nextDt} रोजी नियोजित आहे.\nकृपया येताना जुने रिपोर्ट्स सोबत आणावेत.\nसंपर्क: ${s.phone}`,
-      ivf: `नमस्कार ${p.name},\n\n${s.clinicName} तर्फे महत्त्वाची IVF सूचना:\n${p.nextAction || "Trigger इंजेक्शन / Follicular Study"} दिनांक ${nextDt} रोजी आहे.\nकृपया वेळ अचूक पाळावी.\nसंपर्क: ${s.phone}`,
-      summary: `नमस्कार ${p.name},\n\n${s.clinicName} (${s.doctorName}) तपासणी सारांश:\nनिदान: ${lastV?.diagnosis || "नियमित तपासणी"}\n\nऔषधोपचार (Rx):\n${lastV?.rx || "सांगितलेली औषधे नियमित घ्यावीत."}\n\nपुढील भेट: ${nextDt}`
+      followup: `नमस्कार ${p.name},\n\n${cName}${dName} तर्फे आठवण: तुमची पुढील तपासणी / सोनोग्राफी दिनांक ${nextDt} रोजी नियोजित आहे.\nकृपया येताना जुने रिपोर्ट्स सोबत आणावेत.${s.phone ? `\nसंपर्क: ${s.phone}` : ""}`,
+      ivf: `नमस्कार ${p.name},\n\n${cName} तर्फे महत्त्वाची IVF सूचना:\n${p.nextAction || "Trigger इंजेक्शन / Follicular Study"} दिनांक ${nextDt} रोजी आहे.\nकृपया वेळ अचूक पाळावी.${s.phone ? `\nसंपर्क: ${s.phone}` : ""}`,
+      summary: `नमस्कार ${p.name},\n\n${cName}${dName} तपासणी सारांश:\nनिदान: ${lastV?.diagnosis || "नियमित तपासणी"}\n\nऔषधोपचार (Rx):\n${lastV?.rx || "सांगितलेली औषधे नियमित घ्यावीत."}\n\nपुढील भेट: ${nextDt}`
     },
     hi: {
-      followup: `नमस्ते ${p.name},\n\n${s.clinicName} (${s.doctorName}) से रिमाइंडर: आपका अगला फॉलो-अप / सोनोग्राफी ${nextDt} को निर्धारित है।\nकृपया पिछली रिपोर्ट्स साथ लाएं।\nसंपर्क: ${s.phone}`,
-      ivf: `नमस्ते ${p.name},\n\n${s.clinicName} से महत्वपूर्ण IVF सूचना:\n${p.nextAction || "Trigger इंजेक्शन / Follicular Study"} (${nextDt})। कृपया ठीक समय पर पालन करें।\nसंपर्क: ${s.phone}`,
-      summary: `नमस्ते ${p.name},\n\n${s.clinicName} (${s.doctorName}) विज़िट सारांश:\nनिदान: ${lastV?.diagnosis || "फॉलो-अप"}\n\nदवाइयाँ (Rx):\n${lastV?.rx || "बताई गई दवाइयाँ जारी रखें।"}\n\nअगली विज़िट: ${nextDt}`
+      followup: `नमस्ते ${p.name},\n\n${cName}${dName} से रिमाइंडर: आपका अगला फॉलो-अप / सोनोग्राफी ${nextDt} को निर्धारित है।\nकृपया पिछली रिपोर्ट्स साथ लाएं।${s.phone ? `\nसंपर्क: ${s.phone}` : ""}`,
+      ivf: `नमस्ते ${p.name},\n\n${cName} से महत्वपूर्ण IVF सूचना:\n${p.nextAction || "Trigger इंजेक्शन / Follicular Study"} (${nextDt})। कृपया ठीक समय पर पालन करें।${s.phone ? `\nसंपर्क: ${s.phone}` : ""}`,
+      summary: `नमस्ते ${p.name},\n\n${cName}${dName} विज़िट सारांश:\nनिदान: ${lastV?.diagnosis || "फॉलो-अप"}\n\nदवाइयाँ (Rx):\n${lastV?.rx || "बताई गई दवाइयाँ जारी रखें।"}\n\nअगली विज़िट: ${nextDt}`
     }
   };
   document.getElementById("waMessageBox").value = tpl[State.waLang][type];
@@ -1624,7 +1644,7 @@ function runGanzoniCalc() {
 }
 
 /* ==========================================================================
-   11. CRUD, SETTINGS, BACKUP & PRE-LOADED DEMO DATA
+   11. CRUD, SETTINGS & BACKUP
    ========================================================================== */
 function openPatientModal(editId = null) {
   toggleSidebar(false);
@@ -1700,22 +1720,22 @@ async function deleteCurrentPatient() {
 function openSettingsModal() {
   toggleSidebar(false);
   const s = State.settings;
-  document.getElementById("setDocName").value = s.doctorName;
-  document.getElementById("setDegree").value = s.degree;
-  document.getElementById("setRegNo").value = s.regNo;
-  document.getElementById("setClinicName").value = s.clinicName;
-  document.getElementById("setPhone").value = s.phone;
+  document.getElementById("setDocName").value = s.doctorName || "";
+  document.getElementById("setDegree").value = s.degree || "";
+  document.getElementById("setRegNo").value = s.regNo || "";
+  document.getElementById("setClinicName").value = s.clinicName || "";
+  document.getElementById("setPhone").value = s.phone || "";
   document.getElementById("setPcpndt").value = s.pcpndtNo || "";
-  document.getElementById("setAddress").value = s.address;
+  document.getElementById("setAddress").value = s.address || "";
   openModal("settingsModal");
 }
 
 async function saveClinicSettings() {
   State.settings = {
-    doctorName: document.getElementById("setDocName").value.trim() || DEFAULT_SETTINGS.doctorName,
+    doctorName: document.getElementById("setDocName").value.trim(),
     degree: document.getElementById("setDegree").value.trim(),
     regNo: document.getElementById("setRegNo").value.trim(),
-    clinicName: document.getElementById("setClinicName").value.trim() || DEFAULT_SETTINGS.clinicName,
+    clinicName: document.getElementById("setClinicName").value.trim(),
     phone: document.getElementById("setPhone").value.trim(),
     pcpndtNo: document.getElementById("setPcpndt").value.trim(),
     address: document.getElementById("setAddress").value.trim()
@@ -1751,91 +1771,12 @@ async function importBackupJSON(e) {
   try {
     const data = JSON.parse(await file.text());
     if (!Array.isArray(data.patients)) throw new Error("Invalid backup file");
-    if (data.settings) { State.settings = { ...DEFAULT_SETTINGS, ...data.settings }; await Storage.saveSettings(State.settings); }
+    if (data.settings) { State.settings = { ...EMPTY_SETTINGS, ...data.settings }; await Storage.saveSettings(State.settings); }
     for (const p of data.patients) await Storage.savePatient(p);
     State.patients = await Storage.getAllPatients();
     closeModal("backupModal"); toast(`Restored ${data.patients.length} patient files`); render();
   } catch (err) { alert("Restore failed: " + err.message); }
   e.target.value = "";
-}
-
-async function loadDemoPatients(showToast = false) {
-  toggleSidebar(false);
-  const demo = [
-    {
-      id: "DEMO-ANC-01", coupleId: "CPL-2026-101", isDemo: true,
-      name: "Priya Deshmukh", age: 31, phone: "9822011111", bloodGroup: "O-",
-      partner: "Rohan Deshmukh", obsFormula: "G2P1L1A0", category: "ANC",
-      nextFollowup: todayISO(), nextAction: "37w Growth & Doppler Scan",
-      allergies: "Sulfa Drugs", risks: ["GDM", "Low Hb", "Prev. LSCS", "Rh-Negative"],
-      anc: {
-        lmp: todayISO(-262),
-        milestones: [
-          { id: "dating", label: "Dating & Viability Scan (6–9 wks)", done: true, note: "SLIUF 7w4d, FHR 156 bpm" },
-          { id: "nt", label: "NT Scan & Dual Marker (11–13+6 wks)", done: true, note: "NT 1.4mm, Low Risk" },
-          { id: "anomaly", label: "Anomaly Scan / TIFFA (18–20 wks)", done: true, note: "Normal anatomy, anterior placenta" },
-          { id: "gct", label: "GCT / DIPSI GDM Screening (24–28 wks)", done: true, note: "2h PP 154 mg/dL — GDM on MNT" },
-          { id: "tdap", label: "Tdap Vaccine (27–36 wks)", done: true, note: "Tdap + Anti-D 300mcg given at 28w" },
-          { id: "growth", label: "Growth & Color Doppler Scan (32–36 wks)", done: true, note: "EFW 2.9kg, AFI 13cm, Doppler normal" }
-        ]
-      },
-      ivf: { female: {}, male: {}, stimRows: [], cryo: [] },
-      billing: { packageName: "High-Risk ANC & LSCS Delivery Package", totalAmount: 65000, payments: [{ date: todayISO(-20), receiptNo: "RCP-88412", mode: "UPI", note: "Booking Advance", amount: 30000 }] },
-      visits: [{ id: "DV-1", date: todayISO(-7), bp: "126/82", weight: "68.4", hb: "9.6", nextFollowup: todayISO(), diagnosis: "G2P1L1 at 36w3d • GDM (MNT) • Low Hb • Rh-Neg", usg: "Cephalic, FHR 142 bpm, Scar thickness 3.3mm.", rx: RX_TEMPLATES.anemia }]
-    },
-    {
-      id: "DEMO-IVF-02", coupleId: "CPL-2026-204", isDemo: true,
-      name: "Ananya Kulkarni", age: 34, phone: "9822022222", bloodGroup: "B+",
-      partner: "Siddharth Kulkarni", obsFormula: "G0P0L0A0", category: "IVF",
-      nextFollowup: todayISO(), nextAction: "Dual Trigger Shot @ 10:30 PM",
-      allergies: "NKDA", risks: ["DOR"],
-      anc: { lmp: "", milestones: JSON.parse(JSON.stringify(ANC_MILESTONES_DEFAULT)) },
-      ivf: {
-        female: { amh: "1.1", afc: "4 / 5", fsh: "8.9", lh: "5.4", tsh: "2.0", prolactin: "13.8", hsg: "B/L Tubal Block, Hysteroscopy normal" },
-        male: { volume: "2.5", count: "40", motility: "44%", morphology: "5%", notes: "Normozoospermia (WHO 6th)" },
-        stimRows: [
-          { day: "D2", date: todayISO(-8), drug: "rFSH 225 IU", right: "4x <8mm", left: "5x <8mm", et: "4.2", pattern: "Thin", e2: "48", p4: "0.3", bhcg: "" },
-          { day: "D5", date: todayISO(-5), drug: "rFSH 225 + HMG 75", right: "10,11,12", left: "10,12,13", et: "6.8", pattern: "Trilaminar", e2: "480", p4: "0.5", bhcg: "" },
-          { day: "D7", date: todayISO(-3), drug: "Antagonist + HMG 150", right: "14,15,16", left: "13,15,16", et: "8.5", pattern: "Trilaminar", e2: "1320", p4: "0.7", bhcg: "" },
-          { day: "D9", date: todayISO(-1), drug: "Antagonist + HMG 150", right: "17,18,19", left: "16,18,20", et: "9.9", pattern: "Trilaminar", e2: "2380", p4: "0.9", bhcg: "" }
-        ],
-        cryo: [{ canister: "Tank B / Canister 3", straws: 2, grade: "Day 5 Blast: 4AA, 4AB", freezeDate: todayISO(-340), renewalDate: todayISO(25) }]
-      },
-      billing: { packageName: "IVF-ICSI + Cryopreservation Package", totalAmount: 145000, payments: [{ date: todayISO(-10), receiptNo: "RCP-90122", mode: "Bank Transfer", note: "Cycle Start Deposit", amount: 95000 }] },
-      visits: [{ id: "DV-2", date: todayISO(-1), bp: "118/76", weight: "58.5", hb: "12.2", nextFollowup: todayISO(), diagnosis: "Primary Infertility • Antagonist IVF Cycle (Day 9)", usg: "Lead follicles 18–20mm B/L, ET 9.9mm Trilaminar.", rx: "1. Dual Trigger tonight at 10:30 PM sharp\n2. NBM after midnight prior to OPU\n3. Tab. Azithromycin 500mg stat" }]
-    },
-    {
-      id: "DEMO-PCOS-03", coupleId: "CPL-2026-309", isDemo: true,
-      name: "Sneha Patil", age: 26, phone: "9822033333", bloodGroup: "A+",
-      partner: "Amit Patil", obsFormula: "G1P0L0A1", category: "GYN",
-      nextFollowup: todayISO(5), nextAction: "Day 10 Follicular Study",
-      allergies: "NKDA", risks: ["PCOS"],
-      anc: { lmp: "", milestones: JSON.parse(JSON.stringify(ANC_MILESTONES_DEFAULT)) },
-      ivf: {
-        female: { amh: "6.4", afc: "14 / 15", fsh: "5.0", lh: "11.6", tsh: "2.5", prolactin: "15.4", hsg: "B/L Tubes Patent" },
-        male: { volume: "3.0", count: "52", motility: "50%", morphology: "6%", notes: "Normal" },
-        stimRows: [], cryo: []
-      },
-      billing: { packageName: "Ovulation Induction & Follicular Tracking", totalAmount: 8500, payments: [{ date: todayISO(-3), receiptNo: "RCP-91005", mode: "UPI", note: "Full Paid", amount: 8500 }] },
-      visits: [{ id: "DV-3", date: todayISO(-3), bp: "116/74", weight: "70.5", hb: "11.8", nextFollowup: todayISO(5), diagnosis: "PCOS with Secondary Infertility • Letrozole OI", usg: "B/L PCO morphology, Day 2 ET 4.4mm.", rx: RX_TEMPLATES.pcos }]
-    }
-  ];
-  for (const p of demo) await Storage.savePatient(p);
-  localStorage.setItem(LS_DEMO_INIT, "1");
-  State.patients = await Storage.getAllPatients();
-  if (showToast) toast("3 Demo Patients loaded");
-  navigate("dashboard");
-}
-
-async function clearDemoPatients() {
-  toggleSidebar(false);
-  const demoIds = State.patients.filter(p => p.isDemo || p.id.startsWith("DEMO-")).map(p => p.id);
-  if (!demoIds.length) { toast("No demo data present"); return; }
-  for (const id of demoIds) await Storage.deletePatient(id);
-  localStorage.setItem(LS_DEMO_INIT, "cleared");
-  State.patients = await Storage.getAllPatients();
-  toast("Demo data cleared");
-  navigate("dashboard");
 }
 
 /* ==========================================================================
@@ -1845,13 +1786,7 @@ async function clearDemoPatients() {
   await Storage.init();
   State.settings = await Storage.getSettings();
   State.patients = await Storage.getAllPatients();
-
-  // Pre-load 3 demo patients automatically on very first launch
-  if (State.patients.length === 0 && !localStorage.getItem(LS_DEMO_INIT)) {
-    await loadDemoPatients(false);
-  } else {
-    render();
-  }
+  render();
 })();
 </script>
 </body>
