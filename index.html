@@ -2,282 +2,353 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OB/GYN & IVF Clinic OS — Offline Clinical Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OB/GYN & IVF Clinic OS — Executive Clinical Suite</title>
   <style>
     :root {
-      --navy-950: #091020;
+      --navy-950: #070d19;
       --navy-900: #0f172a;
       --navy-800: #1e293b;
       --navy-700: #334155;
-      --ivory: #f8fafc;
+      --ivory: #f4f6f9;
       --surface: #ffffff;
-      --border: #e2e8f0;
+      --border: #e5e9f0;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --emerald: #059669;
-      --emerald-light: #ecfdf5;
-      --gold: #b48a2c;
-      --gold-light: #fef9e7;
+      --emerald-soft: #ecfdf5;
+      --gold: #c59b27;
+      --gold-soft: #fef9e7;
       --danger: #dc2626;
-      --danger-light: #fef2f2;
+      --danger-soft: #fef2f2;
       --warning: #d97706;
-      --warning-light: #fffbeb;
+      --warning-soft: #fffbeb;
       --blue: #2563eb;
-      --blue-light: #eff6ff;
-      --radius: 12px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --blue-soft: #eff6ff;
+      --radius: 16px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.08);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--ivory);
       color: var(--text-main);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Layout */
     .app-shell { display: flex; min-height: 100vh; }
 
-    /* Sidebar */
+    /* SIDEBAR (Desktop) */
     .sidebar {
-      width: 268px;
-      background: var(--navy-900);
+      width: 272px;
+      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
       color: #f1f5f9;
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      inset: 0 auto 0 0;
-      z-index: 40;
-      transition: transform 0.25s ease;
+      display: flex; flex-direction: column;
+      position: fixed; inset: 0 auto 0 0; z-index: 45;
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-right: 1px solid rgba(255, 255, 255, 0.06);
     }
     .brand {
       padding: 22px 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex; align-items: center; gap: 12px;
     }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--emerald), var(--gold));
-      display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 16px;
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #10b981 0%, #c59b27 100%);
+      display: grid; place-items: center; font-weight: 800; color: #fff; font-size: 15px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
       flex-shrink: 0;
     }
     .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; }
-    .brand span { font-size: 11px; color: #94a3b8; display: block; }
+    .brand span { font-size: 11.5px; color: #94a3b8; display: block; margin-top: 1px; }
 
     .nav-section { padding: 16px 12px; flex: 1; overflow-y: auto; }
     .nav-label {
-      font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
-      color: #64748b; padding: 8px 12px 6px; font-weight: 700;
+      font-size: 10px; text-transform: uppercase; letter-spacing: 1.1px;
+      color: #64748b; padding: 10px 12px 6px; font-weight: 700;
     }
     .nav-btn {
       width: 100%; background: transparent; border: none; color: #cbd5e1;
-      padding: 10px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 500;
-      display: flex; align-items: center; gap: 10px; cursor: pointer;
-      transition: all 0.15s; text-align: left; margin-bottom: 4px;
+      padding: 11px 14px; border-radius: 11px; font-size: 13.5px; font-weight: 500;
+      display: flex; align-items: center; gap: 11px; cursor: pointer;
+      transition: all 0.15s; text-align: left; margin-bottom: 3px;
     }
     .nav-btn:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
-    .nav-btn.active { background: rgba(5, 150, 105, 0.18); color: #6ee7b7; font-weight: 600; }
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.05));
+      color: #6ee7b7; font-weight: 600; border-left: 3px solid #10b981;
+    }
 
     .sidebar-footer {
-      padding: 14px 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
       display: flex; flex-direction: column; gap: 8px;
     }
     .storage-pill {
-      font-size: 11px; color: #94a3b8; padding: 6px 10px;
-      background: rgba(255, 255, 255, 0.04); border-radius: 8px;
+      font-size: 11.5px; color: #cbd5e1; padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.05); border-radius: 10px;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .dot-online { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; margin-right: 6px; }
+    .dot-online { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; margin-right: 6px; box-shadow: 0 0 6px #10b981; }
 
-    /* Main Area */
-    .main-wrap { flex: 1; margin-left: 268px; display: flex; flex-direction: column; min-width: 0; }
+    /* MAIN WRAP */
+    .main-wrap { flex: 1; margin-left: 272px; display: flex; flex-direction: column; min-width: 0; }
 
-    /* Top Bar */
+    /* TOPBAR */
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       padding: 12px 24px;
-      display: flex; align-items: center; gap: 14px; justify-content: space-between;
+      display: flex; align-items: center; gap: 12px; justify-content: space-between;
     }
     .mobile-menu-btn {
-      display: none; background: var(--surface); border: 1px solid var(--border);
-      padding: 8px 10px; border-radius: 8px; cursor: pointer; font-size: 16px;
+      display: none; background: #fff; border: 1px solid var(--border);
+      width: 40px; height: 40px; border-radius: 12px; cursor: pointer;
+      font-size: 18px; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
-    .global-search-wrap { position: relative; flex: 1; max-width: 520px; }
+    .global-search-wrap { position: relative; flex: 1; max-width: 560px; }
     .global-search {
-      width: 100%; padding: 10px 14px 10px 38px;
-      border: 1px solid var(--border); border-radius: 10px;
-      font-size: 14px; background: var(--ivory); color: var(--text-main);
-      outline: none; transition: border-color 0.15s, background 0.15s;
+      width: 100%; padding: 11px 16px 11px 40px;
+      border: 1px solid var(--border); border-radius: 999px;
+      font-size: 14px; background: #f8fafc; color: var(--text-main);
+      outline: none; transition: all 0.2s;
     }
-    .global-search:focus { border-color: var(--emerald); background: #fff; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1); }
-    .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; pointer-events: none; }
+    .global-search:focus { border-color: var(--emerald); background: #fff; box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1); }
+    .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 14px; pointer-events: none; }
     .search-results {
-      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
-      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
       box-shadow: var(--shadow-md); max-height: 360px; overflow-y: auto; display: none; z-index: 60;
     }
     .search-results.open { display: block; }
     .search-item {
-      padding: 11px 14px; border-bottom: 1px solid #f1f5f9; cursor: pointer;
+      padding: 12px 16px; border-bottom: 1px solid #f1f5f9; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
     }
-    .search-item:hover { background: var(--emerald-light); }
+    .search-item:hover { background: var(--emerald-soft); }
     .search-item:last-child { border-bottom: none; }
 
     .topbar-actions { display: flex; align-items: center; gap: 10px; }
 
-    /* Buttons */
+    /* BUTTONS */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 15px; border-radius: 9px; font-size: 13px; font-weight: 600;
+      padding: 10px 16px; border-radius: 11px; font-size: 13px; font-weight: 600;
       border: 1px solid transparent; cursor: pointer; transition: all 0.15s; white-space: nowrap;
     }
-    .btn-primary { background: var(--emerald); color: #fff; }
-    .btn-primary:hover { background: #047857; }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, #059669, #047857); color: #fff; box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25); }
+    .btn-primary:hover { filter: brightness(1.06); }
     .btn-navy { background: var(--navy-900); color: #fff; }
     .btn-navy:hover { background: var(--navy-800); }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-gold:hover { background: #9a7420; }
+    .btn-gold { background: linear-gradient(135deg, #c59b27, #a67f18); color: #fff; box-shadow: 0 3px 10px rgba(197, 155, 39, 0.25); }
+    .btn-glass { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px); }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.2); }
     .btn-outline { background: #fff; border-color: var(--border); color: var(--text-main); }
     .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
-    .btn-danger { background: var(--danger-light); color: var(--danger); border-color: #fecaca; }
-    .btn-danger:hover { background: #fee2e2; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
     .btn-wa { background: #16a34a; color: #fff; }
-    .btn-wa:hover { background: #15803d; }
-    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 7px; }
+    .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 9px; }
 
-    /* Content Container */
+    /* CONTENT */
     .content { padding: 24px; max-width: 1360px; width: 100%; margin: 0 auto; }
 
-    /* Cards & Grids */
+    /* EXECUTIVE HERO BANNER */
+    .exec-hero {
+      background: linear-gradient(135deg, #0b132b 0%, #162447 65%, #1b3a4b 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .exec-hero::after {
+      content: ""; position: absolute; right: -40px; top: -40px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(197, 155, 39, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .exec-kicker {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px;
+      color: #fbbf24; font-weight: 700; margin-bottom: 4px;
+    }
+    .exec-hero h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    .exec-sub { font-size: 13px; color: #cbd5e1; margin-top: 3px; }
+
+    /* CARDS & GRIDS */
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 20px;
+      border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px;
     }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .kpi-card { position: relative; overflow: hidden; }
-    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-    .kpi-value { font-size: 30px; font-weight: 800; margin: 6px 0 2px; color: var(--navy-900); }
-    .kpi-sub { font-size: 12px; color: var(--text-muted); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 
-    /* Badges */
+    /* BENTO KPI CARDS */
+    .kpi-card {
+      padding: 16px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .kpi-icon {
+      width: 36px; height: 36px; border-radius: 11px;
+      display: grid; place-items: center; font-size: 17px;
+    }
+    .kpi-value { font-size: 28px; font-weight: 800; line-height: 1.1; color: var(--navy-900); }
+    .kpi-label { font-size: 11.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-top: 4px; }
+    .kpi-sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+
+    /* BADGES */
     .badge {
-      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
       font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
     }
-    .badge-red { background: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; }
-    .badge-amber { background: var(--warning-light); color: var(--warning); border: 1px solid #fde68a; }
-    .badge-emerald { background: var(--emerald-light); color: var(--emerald); border: 1px solid #a7f3d0; }
-    .badge-gold { background: var(--gold-light); color: var(--gold); border: 1px solid #f3d999; }
-    .badge-blue { background: var(--blue-light); color: var(--blue); border: 1px solid #bfdbfe; }
+    .badge-red { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid #a7f3d0; }
+    .badge-gold { background: var(--gold-soft); color: #9a7415; border: 1px solid #f3d999; }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; }
     .badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
 
-    /* Lists & Tables */
+    /* LISTS & TABLES */
     .list-row {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px; border-radius: 10px; border: 1px solid #f1f5f9; margin-bottom: 8px;
-      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+      padding: 12px 14px; border-radius: 12px; border: 1px solid #f1f5f9;
+      background: #fafbfd; margin-bottom: 8px; cursor: pointer; transition: all 0.15s;
     }
-    .list-row:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .list-row:hover { background: #fff; border-color: #cbd5e1; box-shadow: var(--shadow-sm); }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th {
       text-align: left; padding: 10px 12px; background: #f8fafc; color: var(--text-muted);
-      font-weight: 700; font-size: 11.5px; text-transform: uppercase; border-bottom: 1px solid var(--border);
+      font-weight: 700; font-size: 11px; text-transform: uppercase; border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-    td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
-    tr:hover td { background: #fcfdfe; }
+    td { padding: 11px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
 
-    /* Patient Header */
+    /* PATIENT HERO */
     .patient-hero {
-      background: linear-gradient(135deg, var(--navy-900) 0%, #172542 100%);
-      color: #fff; border-radius: var(--radius); padding: 22px 24px; margin-bottom: 18px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start;
+      background: linear-gradient(135deg, #0b132b 0%, #172a46 100%);
+      color: #fff; border-radius: 18px; padding: 20px 22px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: flex-start;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
     }
-    .patient-hero h2 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
-    .patient-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: #cbd5e1; margin-top: 6px; }
+    .patient-hero h2 { font-size: 20px; font-weight: 800; }
+    .patient-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: #cbd5e1; margin-top: 8px; }
     .obs-pill {
-      background: rgba(180, 138, 44, 0.22); border: 1px solid rgba(180, 138, 44, 0.5);
-      color: #fde68a; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 12px;
+      background: rgba(197, 155, 39, 0.22); border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a; padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 11.5px;
     }
 
-    /* Tabs */
+    /* TABS */
     .tabs {
-      display: flex; gap: 6px; border-bottom: 1px solid var(--border);
-      margin-bottom: 18px; overflow-x: auto; padding-bottom: 2px;
+      display: flex; gap: 6px; background: #fff; padding: 6px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 16px; overflow-x: auto;
     }
     .tab-btn {
-      background: transparent; border: none; padding: 10px 16px; font-size: 13.5px;
-      font-weight: 600; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent;
+      background: transparent; border: none; padding: 9px 14px; font-size: 13px;
+      font-weight: 600; color: var(--text-muted); cursor: pointer; border-radius: 10px;
       white-space: nowrap; transition: all 0.15s;
     }
-    .tab-btn:hover { color: var(--navy-900); }
-    .tab-btn.active { color: var(--emerald); border-bottom-color: var(--emerald); }
+    .tab-btn.active { background: var(--navy-900); color: #fff; }
 
-    /* Forms */
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    /* FORMS */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
     .field label { font-size: 12px; font-weight: 600; color: var(--navy-700); }
     .input, select, textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
       font-size: 13.5px; font-family: inherit; background: #fff; color: var(--text-main); outline: none;
     }
-    .input:focus, select:focus, textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.08); }
+    .input:focus, select:focus, textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1); }
     textarea { resize: vertical; min-height: 76px; }
 
-    /* Timeline */
+    /* TIMELINE */
     .timeline-item {
-      border-left: 3px solid var(--emerald); padding: 12px 16px; background: #fff;
-      border-radius: 0 10px 10px 0; border-top: 1px solid var(--border);
+      border-left: 4px solid var(--emerald); padding: 14px 16px; background: #fff;
+      border-radius: 12px; border-top: 1px solid var(--border);
       border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
+      margin-bottom: 12px; box-shadow: var(--shadow-sm);
     }
 
-    /* Modals & Slide-over Drawer */
+    /* MODALS & DRAWER */
     .backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.52);
-      display: none; align-items: center; justify-content: center; z-index: 80; padding: 16px;
+      position: fixed; inset: 0; background: rgba(7, 13, 25, 0.55);
+      backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 80; padding: 14px;
     }
     .backdrop.open { display: flex; }
     .modal {
-      background: #fff; border-radius: 14px; width: 100%; max-width: 640px;
-      max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      background: #fff; border-radius: 18px; width: 100%; max-width: 640px;
+      max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
     }
     .modal-head {
       padding: 16px 20px; border-bottom: 1px solid var(--border);
       display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: #fff; z-index: 2;
     }
-    .modal-body { padding: 20px; }
+    .modal-body { padding: 18px 20px; }
     .modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
 
     .drawer {
       position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 95vw;
-      background: #fff; z-index: 90; box-shadow: -10px 0 35px rgba(15, 23, 42, 0.18);
+      background: #fff; z-index: 90; box-shadow: -12px 0 40px rgba(15, 23, 42, 0.22);
       transform: translateX(100%); transition: transform 0.25s ease; display: flex; flex-direction: column;
     }
     .drawer.open { transform: translateX(0); }
 
     .toast {
-      position: fixed; bottom: 20px; right: 20px; background: var(--navy-900); color: #fff;
-      padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      position: fixed; bottom: 82px; right: 18px; background: var(--navy-900); color: #fff;
+      padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 600;
       box-shadow: var(--shadow-md); z-index: 100; display: none;
     }
     .toast.show { display: block; }
 
-    /* Print Rx Area */
+    /* MOBILE BOTTOM NAV */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      justify-content: space-around; align-items: center;
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+    }
+    .mb-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 4px 10px; border-radius: 10px;
+    }
+    .mb-btn span.ico { font-size: 19px; line-height: 1.1; }
+    .mb-btn.active { color: var(--emerald); }
+    .mb-add {
+      background: linear-gradient(135deg, #059669, #047857); color: #fff !important;
+      width: 44px; height: 44px; border-radius: 14px; justify-content: center;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.35);
+    }
+
+    /* SIDEBAR OVERLAY FOR MOBILE */
+    .sidebar-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(7, 13, 25, 0.5); z-index: 42;
+    }
+    .sidebar-overlay.open { display: block; }
+
+    /* PRINT RX */
     #printArea { display: none; }
     @media print {
       body * { visibility: hidden; }
@@ -288,7 +359,7 @@
       }
     }
 
-    /* Responsive */
+    /* RESPONSIVE */
     @media (max-width: 1024px) {
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
       .grid-2 { grid-template-columns: 1fr; }
@@ -296,16 +367,24 @@
     @media (max-width: 820px) {
       .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
-      .main-wrap { margin-left: 0; }
+      .main-wrap { margin-left: 0; padding-bottom: 76px; }
       .mobile-menu-btn { display: inline-flex; }
+      .mobile-bottom-nav { display: flex; }
       .topbar { padding: 10px 14px; }
+      .topbar-actions { display: none; }
       .content { padding: 14px; }
-      .grid-4, .grid-3 { grid-template-columns: 1fr; }
-      .hide-sm { display: none; }
+      .exec-hero { padding: 18px; border-radius: 18px; }
+      .exec-hero h2 { font-size: 18px; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi-card { padding: 13px; }
+      .kpi-value { font-size: 24px; }
+      .kpi-sub { font-size: 10.5px; }
     }
   </style>
 </head>
 <body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
 
 <div class="app-shell">
   <!-- SIDEBAR -->
@@ -314,7 +393,7 @@
       <div class="brand-icon">OG</div>
       <div>
         <h1>OB/GYN & IVF OS</h1>
-        <span id="sidebarClinicName">Private Clinical Suite</span>
+        <span id="sidebarClinicName">Executive Clinical Suite</span>
       </div>
     </div>
 
@@ -339,14 +418,14 @@
         <span><span class="dot-online"></span><strong id="storageEngineLabel">IndexedDB</strong></span>
         <span id="patientCountBadge">0 records</span>
       </div>
-      <div style="font-size:10.5px; color:#64748b; text-align:center;">100% Offline • Zero-Login • Local Device Only</div>
+      <div style="font-size:10.5px; color:#64748b; text-align:center;">100% Offline • Zero-Login • Local Only</div>
     </div>
   </aside>
 
   <!-- MAIN AREA -->
   <div class="main-wrap">
     <header class="topbar">
-      <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+      <button class="mobile-menu-btn" onclick="toggleSidebar(true)">☰</button>
 
       <div class="global-search-wrap">
         <span class="search-icon">🔍</span>
@@ -363,7 +442,7 @@
       </div>
 
       <div class="topbar-actions">
-        <button class="btn btn-outline hide-sm" onclick="toggleCalcDrawer(true)">🧮 Calculators</button>
+        <button class="btn btn-outline" onclick="toggleCalcDrawer(true)">🧮 Calculators</button>
         <button class="btn btn-primary" onclick="openPatientModal()">+ New Patient</button>
       </div>
     </header>
@@ -372,17 +451,25 @@
   </div>
 </div>
 
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="mobile-bottom-nav">
+  <button class="mb-btn active" id="mb-dashboard" onclick="navigate('dashboard')"><span class="ico">🏥</span>Home</button>
+  <button class="mb-btn" id="mb-patients" onclick="navigate('patients')"><span class="ico">👩‍⚕️</span>Patients</button>
+  <button class="mb-btn mb-add" onclick="openPatientModal()"><span class="ico" style="font-size:22px;">＋</span></button>
+  <button class="mb-btn" onclick="toggleCalcDrawer(true)"><span class="ico">🧮</span>Calc</button>
+  <button class="mb-btn" onclick="openSettingsModal()"><span class="ico">⚙️</span>Clinic</button>
+</nav>
+
 <!-- CALCULATORS SLIDE-OVER DRAWER -->
 <div class="drawer" id="calcDrawer">
   <div class="modal-head">
     <div>
-      <h3 style="font-size:16px;">OB/GYN & IVF Quick Calculators</h3>
+      <h3 style="font-size:16px;">OB/GYN & IVF Calculators</h3>
       <div style="font-size:12px;color:var(--text-muted);">Instant bedside clinical formulas</div>
     </div>
     <button class="btn btn-outline btn-sm" onclick="toggleCalcDrawer(false)">✕</button>
   </div>
   <div class="modal-body" style="overflow-y:auto; flex:1;">
-    <!-- 1. LMP / EDD -->
     <div class="card" style="margin-bottom:14px; padding:14px;">
       <strong style="font-size:14px;">1. LMP → EDD & Gestational Age</strong>
       <div class="field" style="margin-top:8px;">
@@ -392,22 +479,20 @@
       <div id="calcLmpOut" style="font-size:13px; color:var(--emerald); font-weight:600;"></div>
     </div>
 
-    <!-- 2. Beta-hCG Doubling Time -->
     <div class="card" style="margin-bottom:14px; padding:14px;">
       <strong style="font-size:14px;">2. β-hCG Doubling Time</strong>
       <div class="form-grid" style="margin-top:8px;">
-        <div class="field"><label>First β-hCG (mIU/mL)</label><input type="number" class="input" id="hcg1" oninput="runHcgCalc()" /></div>
-        <div class="field"><label>Second β-hCG (mIU/mL)</label><input type="number" class="input" id="hcg2" oninput="runHcgCalc()" /></div>
-        <div class="field"><label>Hours Between Tests</label><input type="number" class="input" id="hcgHours" value="48" oninput="runHcgCalc()" /></div>
+        <div class="field"><label>First β-hCG</label><input type="number" class="input" id="hcg1" oninput="runHcgCalc()" /></div>
+        <div class="field"><label>Second β-hCG</label><input type="number" class="input" id="hcg2" oninput="runHcgCalc()" /></div>
+        <div class="field"><label>Hours Apart</label><input type="number" class="input" id="hcgHours" value="48" oninput="runHcgCalc()" /></div>
       </div>
       <div id="calcHcgOut" style="font-size:13px; font-weight:600;"></div>
     </div>
 
-    <!-- 3. Ganzoni Iron Deficit -->
     <div class="card" style="margin-bottom:14px; padding:14px;">
       <strong style="font-size:14px;">3. Ganzoni Iron Deficit (IV Iron)</strong>
       <div class="form-grid" style="margin-top:8px;">
-        <div class="field"><label>Pre-pregnancy Wt (kg)</label><input type="number" class="input" id="ganWt" placeholder="55" oninput="runGanzoniCalc()" /></div>
+        <div class="field"><label>Pre-preg Wt (kg)</label><input type="number" class="input" id="ganWt" placeholder="55" oninput="runGanzoniCalc()" /></div>
         <div class="field"><label>Actual Hb (g/dL)</label><input type="number" step="0.1" class="input" id="ganAct" placeholder="8.5" oninput="runGanzoniCalc()" /></div>
         <div class="field"><label>Target Hb (g/dL)</label><input type="number" step="0.1" class="input" id="ganTgt" value="11.0" oninput="runGanzoniCalc()" /></div>
         <div class="field"><label>Iron Stores (mg)</label><input type="number" class="input" id="ganStore" value="500" oninput="runGanzoniCalc()" /></div>
@@ -415,7 +500,6 @@
       <div id="calcGanOut" style="font-size:13px; color:var(--navy-900); font-weight:600;"></div>
     </div>
 
-    <!-- 4. BMI -->
     <div class="card" style="padding:14px;">
       <strong style="font-size:14px;">4. Body Mass Index (BMI)</strong>
       <div class="form-grid" style="margin-top:8px;">
@@ -462,7 +546,7 @@
       </div>
 
       <div class="field" style="margin-top:6px;">
-        <label>High-Risk Flags (Click to toggle)</label>
+        <label>High-Risk Flags (Tap to toggle)</label>
         <div id="riskCheckboxes" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;"></div>
       </div>
 
@@ -482,19 +566,19 @@
 <div class="backdrop" id="settingsModalBackdrop">
   <div class="modal">
     <div class="modal-head">
-      <h3>Clinic Settings & Prescription Header</h3>
+      <h3>Clinic Settings & Rx Header</h3>
       <button class="btn btn-outline btn-sm" onclick="closeModal('settingsModalBackdrop')">✕</button>
     </div>
     <div class="modal-body">
       <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">Auto-stamped on all printed Prescriptions and Clinical Summaries.</p>
       <div class="form-grid">
-        <div class="field"><label>Doctor Name</label><input class="input" id="setDocName" placeholder="Dr. Meera Kulkarni" /></div>
-        <div class="field"><label>Degree / Qualifications</label><input class="input" id="setDegree" placeholder="MBBS, MS (OBGYN), Fellowship in IVF" /></div>
-        <div class="field"><label>Medical Registration No.</label><input class="input" id="setRegNo" placeholder="MMC 2014/05/1234" /></div>
-        <div class="field"><label>Clinic / Hospital Name</label><input class="input" id="setClinicName" placeholder="Aura Women's & Fertility Clinic" /></div>
-        <div class="field"><label>Clinic Phone</label><input class="input" id="setPhone" placeholder="+91 98220 00000" /></div>
+        <div class="field"><label>Doctor Name</label><input class="input" id="setDocName" /></div>
+        <div class="field"><label>Degree / Qualifications</label><input class="input" id="setDegree" /></div>
+        <div class="field"><label>Medical Registration No.</label><input class="input" id="setRegNo" /></div>
+        <div class="field"><label>Clinic / Hospital Name</label><input class="input" id="setClinicName" /></div>
+        <div class="field"><label>Clinic Phone</label><input class="input" id="setPhone" /></div>
       </div>
-      <div class="field"><label>Clinic Address</label><textarea id="setAddress" placeholder="Full clinic address, timings..."></textarea></div>
+      <div class="field"><label>Clinic Address</label><textarea id="setAddress"></textarea></div>
     </div>
     <div class="modal-foot">
       <button class="btn btn-outline" onclick="closeModal('settingsModalBackdrop')">Cancel</button>
@@ -517,18 +601,18 @@
       <div class="grid-2" style="margin-bottom:16px;">
         <div class="card" style="padding:14px;">
           <strong>Full Database Backup</strong>
-          <p style="font-size:12px; color:var(--text-muted); margin:4px 0 12px;">Includes all patients, timelines, ANC, IVF charts & clinic settings.</p>
-          <button class="btn btn-navy" style="width:100%;" onclick="exportFullBackup()">⬇️ Export Full Backup (.json)</button>
+          <p style="font-size:12px; color:var(--text-muted); margin:4px 0 12px;">All patients, timelines, ANC, IVF charts & clinic settings.</p>
+          <button class="btn btn-navy" style="width:100%;" onclick="exportFullBackup()">⬇️ Export Backup (.json)</button>
         </div>
         <div class="card" style="padding:14px;">
           <strong>Patient Directory Spreadsheet</strong>
           <p style="font-size:12px; color:var(--text-muted); margin:4px 0 12px;">Opens directly in Microsoft Excel or Google Sheets.</p>
-          <button class="btn btn-gold" style="width:100%;" onclick="exportPatientsCSV()">📊 Export Patient List (.csv)</button>
+          <button class="btn btn-gold" style="width:100%;" onclick="exportPatientsCSV()">📊 Export List (.csv)</button>
         </div>
       </div>
-      <div class="card" style="padding:14px; border:1px dashed var(--emerald); background:var(--emerald-light);">
+      <div class="card" style="padding:14px; border:1px dashed var(--emerald); background:var(--emerald-soft);">
         <strong>Restore from Backup (.json)</strong>
-        <p style="font-size:12px; color:var(--navy-700); margin:4px 0 10px;">Select a previously exported <code>.json</code> backup file to restore all records.</p>
+        <p style="font-size:12px; color:var(--navy-700); margin:4px 0 10px;">Select a previously exported <code>.json</code> backup file.</p>
         <input type="file" id="restoreFileInput" accept=".json" class="input" onchange="importBackupJSON(event)" />
       </div>
     </div>
@@ -549,8 +633,8 @@
         <button class="btn btn-sm btn-outline" id="waLang-hi" onclick="setWaLang('hi')">हिन्दी (Hindi)</button>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-        <button class="btn btn-sm btn-outline" onclick="applyWaTemplate('followup')">📅 Follow-up / Scan Reminder</button>
-        <button class="btn btn-sm btn-outline" onclick="applyWaTemplate('ivf')">💉 IVF Trigger / Follicular Study</button>
+        <button class="btn btn-sm btn-outline" onclick="applyWaTemplate('followup')">📅 Follow-up / Scan</button>
+        <button class="btn btn-sm btn-outline" onclick="applyWaTemplate('ivf')">💉 IVF Trigger / Study</button>
         <button class="btn btn-sm btn-outline" onclick="applyWaTemplate('summary')">📋 Visit Summary & Rx</button>
       </div>
       <div class="field">
@@ -565,16 +649,10 @@
   </div>
 </div>
 
-<!-- PRINTABLE RX CONTAINER -->
 <div id="printArea"></div>
-
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
-/* ==========================================================================
-   1. STORAGE ENGINE (IndexedDB with Automatic localStorage Fallback)
-   ========================================================================== */
 const DB_NAME = "OBGYN_IVF_Clinic_OS_v1";
 const DB_VERSION = 1;
 const LS_PATIENTS_KEY = "obgyn_os_patients_v1";
@@ -603,20 +681,14 @@ const INDIAN_ANC_MILESTONES = [
 const RX_TEMPLATES = {
   anc: `1. Tab. Folic Acid 5mg — 1-0-0 (Morning)\n2. Tab. Elemental Iron 100mg + Folic Acid — 0-1-0 (After Lunch, avoid milk/tea)\n3. Tab. Calcium 500mg + Vit D3 — 0-0-1 (After Dinner)\n4. Protein Supplement — 2 scoops in milk daily\nAdvice: Plenty of fluids, daily fetal kick count, report bleeding/leaking/headache immediately.`,
   anemia: `1. Tab. Ferrous Ascorbate 100mg + Folic Acid — 1-0-1 (After meals with lemon water)\n2. Inj. Ferric Carboxymaltose (FCM) — as per Ganzoni deficit (if Hb < 9 g/dL)\n3. Tab. Vitamin C 500mg — 1-0-0\n4. High-iron diet: dates, jaggery, spinach, sprouted pulses.\nAdvice: Repeat CBC + Reticulocyte count after 3 weeks.`,
-  pcos: `1. Tab. Myo-Inositol + D-Chiro Inositol + Vit D3 — 1-0-1\n2. Tab. Metformin SR 500mg — 0-0-1 (After Dinner)\n3. Tab. Letrozole 2.5mg — 1-0-0 from Day 2 to Day 6 (for ovulation induction if indicated)\nAdvice: 45 min brisk walk daily, low-GI high-protein diet, target 5–7% weight reduction.`,
-  ivf_luteal: `1. Cap. Micronized Progesterone 400mg (Vaginal) — 1-0-1\n2. Inj. Progesterone Aqueous 25mg SC / Progesterone in Oil — 1 daily\n3. Tab. Estradiol Valerate 2mg — 1-1-1\n4. Tab. Ecosprin 75mg — 0-1-0 (After Lunch)\n5. Tab. Folic Acid 5mg — 1-0-0\nAdvice: Avoid heavy lifting, continue all meds strictly until Beta-hCG test date.`
+  pcos: `1. Tab. Myo-Inositol + D-Chiro Inositol + Vit D3 — 1-0-1\n2. Tab. Metformin SR 500mg — 0-0-1 (After Dinner)\n3. Tab. Letrozole 2.5mg — 1-0-0 from Day 2 to Day 6 (if indicated)\nAdvice: 45 min brisk walk daily, low-GI high-protein diet, target 5–7% weight reduction.`,
+  ivf_luteal: `1. Cap. Micronized Progesterone 400mg (Vaginal) — 1-0-1\n2. Inj. Progesterone Aqueous 25mg SC — 1 daily\n3. Tab. Estradiol Valerate 2mg — 1-1-1\n4. Tab. Ecosprin 75mg — 0-1-0 (After Lunch)\n5. Tab. Folic Acid 5mg — 1-0-0\nAdvice: Avoid heavy lifting, continue all meds strictly until Beta-hCG test date.`
 };
 
 const Storage = {
-  db: null,
-  useFallback: false,
-
+  db: null, useFallback: false,
   async init() {
-    if (!("indexedDB" in window)) {
-      this.useFallback = true;
-      document.getElementById("storageEngineLabel").textContent = "LocalStorage";
-      return;
-    }
+    if (!("indexedDB" in window)) { this.useFallback = true; document.getElementById("storageEngineLabel").textContent = "LocalStorage"; return; }
     return new Promise((resolve) => {
       try {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -625,24 +697,11 @@ const Storage = {
           if (!db.objectStoreNames.contains("patients")) db.createObjectStore("patients", { keyPath: "id" });
           if (!db.objectStoreNames.contains("settings")) db.createObjectStore("settings", { keyPath: "key" });
         };
-        req.onsuccess = (e) => {
-          this.db = e.target.result;
-          document.getElementById("storageEngineLabel").textContent = "IndexedDB";
-          resolve();
-        };
-        req.onerror = () => {
-          this.useFallback = true;
-          document.getElementById("storageEngineLabel").textContent = "LocalStorage";
-          resolve();
-        };
-      } catch {
-        this.useFallback = true;
-        document.getElementById("storageEngineLabel").textContent = "LocalStorage";
-        resolve();
-      }
+        req.onsuccess = (e) => { this.db = e.target.result; document.getElementById("storageEngineLabel").textContent = "IndexedDB"; resolve(); };
+        req.onerror = () => { this.useFallback = true; document.getElementById("storageEngineLabel").textContent = "LocalStorage"; resolve(); };
+      } catch { this.useFallback = true; document.getElementById("storageEngineLabel").textContent = "LocalStorage"; resolve(); }
     });
   },
-
   async getAllPatients() {
     if (this.useFallback) return JSON.parse(localStorage.getItem(LS_PATIENTS_KEY) || "[]");
     return new Promise((resolve) => {
@@ -652,41 +711,30 @@ const Storage = {
       req.onerror = () => resolve([]);
     });
   },
-
   async savePatient(patient) {
     if (this.useFallback) {
       const list = await this.getAllPatients();
       const idx = list.findIndex(p => p.id === patient.id);
       if (idx >= 0) list[idx] = patient; else list.push(patient);
-      localStorage.setItem(LS_PATIENTS_KEY, JSON.stringify(list));
-      return;
+      localStorage.setItem(LS_PATIENTS_KEY, JSON.stringify(list)); return;
     }
     return new Promise((resolve, reject) => {
       const tx = this.db.transaction("patients", "readwrite");
-      tx.objectStore("patients").put(patient);
-      tx.oncomplete = resolve;
-      tx.onerror = reject;
+      tx.objectStore("patients").put(patient); tx.oncomplete = resolve; tx.onerror = reject;
     });
   },
-
   async deletePatient(id) {
     if (this.useFallback) {
       const list = (await this.getAllPatients()).filter(p => p.id !== id);
-      localStorage.setItem(LS_PATIENTS_KEY, JSON.stringify(list));
-      return;
+      localStorage.setItem(LS_PATIENTS_KEY, JSON.stringify(list)); return;
     }
     return new Promise((resolve, reject) => {
       const tx = this.db.transaction("patients", "readwrite");
-      tx.objectStore("patients").delete(id);
-      tx.oncomplete = resolve;
-      tx.onerror = reject;
+      tx.objectStore("patients").delete(id); tx.oncomplete = resolve; tx.onerror = reject;
     });
   },
-
   async getSettings() {
-    if (this.useFallback) {
-      return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(LS_SETTINGS_KEY) || "{}") };
-    }
+    if (this.useFallback) return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem(LS_SETTINGS_KEY) || "{}") };
     return new Promise((resolve) => {
       const tx = this.db.transaction("settings", "readonly");
       const req = tx.objectStore("settings").get("clinic");
@@ -694,215 +742,166 @@ const Storage = {
       req.onerror = () => resolve({ ...DEFAULT_SETTINGS });
     });
   },
-
   async saveSettings(settings) {
-    if (this.useFallback) {
-      localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(settings));
-      return;
-    }
+    if (this.useFallback) { localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(settings)); return; }
     return new Promise((resolve, reject) => {
       const tx = this.db.transaction("settings", "readwrite");
-      tx.objectStore("settings").put({ key: "clinic", value: settings });
-      tx.oncomplete = resolve;
-      tx.onerror = reject;
+      tx.objectStore("settings").put({ key: "clinic", value: settings }); tx.oncomplete = resolve; tx.onerror = reject;
     });
   }
 };
 
-/* ==========================================================================
-   2. APP STATE & HELPERS
-   ========================================================================== */
 const State = {
-  patients: [],
-  settings: { ...DEFAULT_SETTINGS },
-  view: "dashboard",
-  activePatientId: null,
-  activeTab: "overview",
-  waLang: "en",
-  waTemplate: "followup",
-  selectedRisks: []
+  patients: [], settings: { ...DEFAULT_SETTINGS }, view: "dashboard",
+  activePatientId: null, activeTab: "overview", waLang: "en", waTemplate: "followup", selectedRisks: []
 };
 
-function todayISO(offsetDays = 0) {
-  const d = new Date();
-  d.setDate(d.getDate() + offsetDays);
-  return d.toISOString().split("T")[0];
-}
-
+function todayISO(offsetDays = 0) { const d = new Date(); d.setDate(d.getDate() + offsetDays); return d.toISOString().split("T")[0]; }
 function formatDate(iso) {
   if (!iso) return "—";
   const d = new Date(iso + "T00:00:00");
-  if (isNaN(d)) return iso;
-  return d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  return isNaN(d) ? iso : d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 }
-
 function calcPregnancy(lmpISO) {
   if (!lmpISO) return null;
   const lmp = new Date(lmpISO + "T00:00:00");
   if (isNaN(lmp)) return null;
-  const edd = new Date(lmp);
-  edd.setDate(edd.getDate() + 280);
+  const edd = new Date(lmp); edd.setDate(edd.getDate() + 280);
   const diffDays = Math.floor((new Date() - lmp) / (1000 * 60 * 60 * 24));
-  const weeks = Math.floor(diffDays / 7);
-  const days = diffDays % 7;
-  let trimester = "1st Trimester";
-  if (weeks >= 14 && weeks < 28) trimester = "2nd Trimester";
-  else if (weeks >= 28) trimester = "3rd Trimester";
-  const daysToEdd = Math.ceil((edd - new Date()) / (1000 * 60 * 60 * 24));
+  const weeks = Math.floor(diffDays / 7), days = diffDays % 7;
+  let trimester = weeks >= 28 ? "3rd Trimester" : weeks >= 14 ? "2nd Trimester" : "1st Trimester";
   return {
-    eddISO: edd.toISOString().split("T")[0],
     eddFormatted: formatDate(edd.toISOString().split("T")[0]),
     gaText: diffDays >= 0 ? `${weeks}w ${days}d` : "Invalid LMP",
-    weeks, days, trimester, daysToEdd
+    trimester, daysToEdd: Math.ceil((edd - new Date()) / (1000 * 60 * 60 * 24))
   };
 }
-
-function toast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  setTimeout(() => el.classList.remove("show"), 2600);
+function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2500); }
+function esc(str) { return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
+function toggleSidebar(open) {
+  const sb = document.getElementById("sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  const shouldOpen = typeof open === "boolean" ? open : !sb.classList.contains("open");
+  sb.classList.toggle("open", shouldOpen);
+  ov.classList.toggle("open", shouldOpen);
 }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function toggleCalcDrawer(open) { document.getElementById("calcDrawer").classList.toggle("open", open); toggleSidebar(false); }
 
-function esc(str) {
-  return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-}
-
-function toggleSidebar() {
-  document.getElementById("sidebar").classList.toggle("open");
-}
-
-function closeModal(id) {
-  document.getElementById(id).classList.remove("open");
-}
-
-function toggleCalcDrawer(open) {
-  document.getElementById("calcDrawer").classList.toggle("open", open);
-}
-
-/* ==========================================================================
-   3. GLOBAL SEARCH
-   ========================================================================== */
 function handleGlobalSearch(q) {
   const box = document.getElementById("globalSearchResults");
   const term = (q || "").trim().toLowerCase();
   if (!term) { box.classList.remove("open"); return; }
-
   const matches = State.patients.filter(p =>
-    p.name.toLowerCase().includes(term) ||
-    (p.phone || "").toLowerCase().includes(term) ||
-    (p.id || "").toLowerCase().includes(term) ||
-    (p.partner || "").toLowerCase().includes(term)
+    p.name.toLowerCase().includes(term) || (p.phone || "").toLowerCase().includes(term) ||
+    (p.id || "").toLowerCase().includes(term) || (p.partner || "").toLowerCase().includes(term)
   ).slice(0, 8);
-
-  if (!matches.length) {
-    box.innerHTML = `<div style="padding:14px; font-size:13px; color:var(--text-muted);">No patient found matching "<strong>${esc(q)}</strong>".</div>`;
-  } else {
-    box.innerHTML = matches.map(p => `
-      <div class="search-item" onclick="openPatientProfile('${p.id}')">
-        <div>
-          <strong style="font-size:14px;">${esc(p.name)}</strong>
-          <span style="font-size:12px; color:var(--text-muted); margin-left:6px;">${p.age}y • ${esc(p.phone)}</span>
-          <div style="font-size:11.5px; color:var(--text-muted);">${esc(p.id)} • ${esc(p.obsFormula || "No Obs")}</div>
-        </div>
-        <span class="badge ${p.category === 'IVF' ? 'badge-gold' : p.category === 'ANC' ? 'badge-emerald' : 'badge-blue'}">${esc(p.category)}</span>
+  box.innerHTML = matches.length ? matches.map(p => `
+    <div class="search-item" onclick="openPatientProfile('${p.id}')">
+      <div>
+        <strong style="font-size:14px;">${esc(p.name)}</strong>
+        <span style="font-size:12px; color:var(--text-muted); margin-left:6px;">${p.age}y • ${esc(p.phone)}</span>
+        <div style="font-size:11.5px; color:var(--text-muted);">${esc(p.id)} • ${esc(p.obsFormula || "No Obs")}</div>
       </div>
-    `).join("");
-  }
+      <span class="badge ${p.category === 'IVF' ? 'badge-gold' : p.category === 'ANC' ? 'badge-emerald' : 'badge-blue'}">${esc(p.category)}</span>
+    </div>
+  `).join("") : `<div style="padding:14px; font-size:13px; color:var(--text-muted);">No patient found matching "<strong>${esc(q)}</strong>".</div>`;
   box.classList.add("open");
 }
+document.addEventListener("click", (e) => { if (!e.target.closest(".global-search-wrap")) document.getElementById("globalSearchResults").classList.remove("open"); });
 
-document.addEventListener("click", (e) => {
-  if (!e.target.closest(".global-search-wrap")) {
-    document.getElementById("globalSearchResults").classList.remove("open");
-  }
-});
-
-/* ==========================================================================
-   4. NAVIGATION & RENDER ROUTER
-   ========================================================================== */
 function navigate(view) {
   State.view = view;
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-  const activeNav = document.getElementById("nav-" + view);
-  if (activeNav) activeNav.classList.add("active");
-  document.getElementById("sidebar").classList.remove("open");
+  document.querySelectorAll(".nav-btn, .mb-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("nav-" + view)?.classList.add("active");
+  document.getElementById("mb-" + view)?.classList.add("active");
+  toggleSidebar(false);
   render();
 }
 
 function openPatientProfile(id, tab = "overview") {
-  State.activePatientId = id;
-  State.activeTab = tab;
-  State.view = "profile";
+  State.activePatientId = id; State.activeTab = tab; State.view = "profile";
   document.getElementById("globalSearchResults").classList.remove("open");
   document.getElementById("globalSearchInput").value = "";
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".nav-btn, .mb-btn").forEach(b => b.classList.remove("active"));
   render();
 }
 
 function render() {
   document.getElementById("sidebarClinicName").textContent = State.settings.clinicName;
   document.getElementById("patientCountBadge").textContent = `${State.patients.length} records`;
-
   const main = document.getElementById("mainView");
   if (State.view === "dashboard") main.innerHTML = renderDashboard();
   else if (State.view === "patients") main.innerHTML = renderPatientsDirectory();
   else if (State.view === "profile") main.innerHTML = renderPatientProfile();
 }
 
-/* ==========================================================================
-   5. MODULE 1: EXECUTIVE DASHBOARD
-   ========================================================================== */
 function renderDashboard() {
   const today = todayISO();
   const todaysQueue = State.patients.filter(p => p.nextFollowup === today);
-  const upcomingDeliveries = State.patients.filter(p => {
-    const anc = calcPregnancy(p.anc?.lmp);
-    return anc && anc.daysToEdd >= -7 && anc.daysToEdd <= 30;
-  });
+  const upcomingDeliveries = State.patients.filter(p => { const a = calcPregnancy(p.anc?.lmp); return a && a.daysToEdd >= -7 && a.daysToEdd <= 30; });
   const activeIVF = State.patients.filter(p => p.category === "IVF" || (p.ivf?.stimRows?.length > 0));
   const highRisk = State.patients.filter(p => (p.risks || []).length > 0);
 
   return `
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+    <div class="exec-hero">
       <div>
-        <h2 style="font-size:22px; font-weight:800;">Executive Clinical Dashboard</h2>
-        <div style="font-size:13px; color:var(--text-muted);">${esc(State.settings.doctorName)} • ${formatDate(today)}</div>
+        <div class="exec-kicker">${esc(State.settings.clinicName)}</div>
+        <h2>${esc(State.settings.doctorName)}</h2>
+        <div class="exec-sub">${formatDate(today)} • ${State.patients.length} Active Records</div>
       </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        ${State.patients.length === 0 ? `<button class="btn btn-gold" onclick="loadSamplePatients()">✨ Load 3 Sample Patients</button>` : ""}
-        <button class="btn btn-primary" onclick="openPatientModal()">+ Register New Patient</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; z-index:2;">
+        ${State.patients.length === 0 ? `<button class="btn btn-gold btn-sm" onclick="loadSamplePatients()">✨ Load 3 Sample Patients</button>` : ""}
+        <button class="btn btn-glass btn-sm" onclick="openPatientModal()">+ Register Patient</button>
       </div>
     </div>
 
-    <div class="grid-4" style="margin-bottom:20px;">
-      <div class="card kpi-card">
-        <div class="kpi-label">Today's Follow-ups</div>
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--blue-soft); color:var(--blue);">📅</div>
+          <span class="badge badge-blue">Today</span>
+        </div>
         <div class="kpi-value" style="color:var(--blue);">${todaysQueue.length}</div>
-        <div class="kpi-sub">Scheduled for ${formatDate(today)}</div>
+        <div class="kpi-label">Follow-ups</div>
+        <div class="kpi-sub">Scheduled today</div>
       </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Upcoming Deliveries</div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--emerald-soft); color:var(--emerald);">🤰</div>
+          <span class="badge badge-emerald">≤ 30d</span>
+        </div>
         <div class="kpi-value" style="color:var(--emerald);">${upcomingDeliveries.length}</div>
+        <div class="kpi-label">Deliveries</div>
         <div class="kpi-sub">EDD within 30 days</div>
       </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Active IVF Cycles</div>
-        <div class="kpi-value" style="color:var(--gold);">${activeIVF.length}</div>
-        <div class="kpi-sub">Stimulation / Monitoring</div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--gold-soft); color:var(--gold);">🧬</div>
+          <span class="badge badge-gold">Active</span>
+        </div>
+        <div class="kpi-value" style="color:#a67f18;">${activeIVF.length}</div>
+        <div class="kpi-label">IVF Cycles</div>
+        <div class="kpi-sub">Stimulation / Track</div>
       </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">High-Risk Alerts</div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-icon" style="background:var(--danger-soft); color:var(--danger);">🚨</div>
+          <span class="badge badge-red">Alert</span>
+        </div>
         <div class="kpi-value" style="color:var(--danger);">${highRisk.length}</div>
-        <div class="kpi-sub">GDM, PIH, Low Hb, LSCS, Rh-</div>
+        <div class="kpi-label">High-Risk</div>
+        <div class="kpi-sub">GDM, PIH, Hb, Rh-</div>
       </div>
     </div>
 
     <div class="grid-2">
-      <!-- Today's Queue -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:15px;">📅 Today's Appointments & Follow-ups</h3>
+          <h3 style="font-size:15px;">📅 Today's Appointments</h3>
           <span class="badge badge-blue">${todaysQueue.length}</span>
         </div>
         ${todaysQueue.length ? todaysQueue.map(p => `
@@ -911,15 +910,14 @@ function renderDashboard() {
               <strong>${esc(p.name)}</strong> <span style="font-size:12px;color:var(--text-muted);">(${p.age}y)</span>
               <div style="font-size:12px;color:var(--text-muted);">${esc(p.obsFormula || p.category)} • ${esc(p.phone)}</div>
             </div>
-            <span class="badge badge-emerald">Open File →</span>
+            <span class="badge badge-emerald">Open →</span>
           </div>
-        `).join("") : `<div style="font-size:13px;color:var(--text-muted);padding:12px 0;">No follow-ups scheduled for today.</div>`}
+        `).join("") : `<div style="font-size:13px;color:var(--text-muted);padding:10px 0;">No follow-ups scheduled for today.</div>`}
       </div>
 
-      <!-- Upcoming Deliveries -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:15px;">🤰 Upcoming Deliveries (EDD ≤ 30 Days)</h3>
+          <h3 style="font-size:15px;">🤰 Upcoming Deliveries</h3>
           <span class="badge badge-emerald">${upcomingDeliveries.length}</span>
         </div>
         ${upcomingDeliveries.length ? upcomingDeliveries.map(p => {
@@ -928,41 +926,36 @@ function renderDashboard() {
             <div class="list-row" onclick="openPatientProfile('${p.id}', 'anc')">
               <div>
                 <strong>${esc(p.name)}</strong> <span class="badge badge-slate" style="margin-left:4px;">${anc.gaText}</span>
-                <div style="font-size:12px;color:var(--text-muted);">EDD: <strong>${anc.eddFormatted}</strong> (${anc.daysToEdd} days left)</div>
+                <div style="font-size:12px;color:var(--text-muted);">EDD: <strong>${anc.eddFormatted}</strong> (${anc.daysToEdd}d left)</div>
               </div>
               <span class="badge badge-emerald">ANC →</span>
             </div>
           `;
-        }).join("") : `<div style="font-size:13px;color:var(--text-muted);padding:12px 0;">No deliveries due in the next 30 days.</div>`}
+        }).join("") : `<div style="font-size:13px;color:var(--text-muted);padding:10px 0;">No deliveries due in the next 30 days.</div>`}
       </div>
 
-      <!-- Active IVF Stimulation -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:15px;">🧬 Active IVF Stimulation Cycles</h3>
+          <h3 style="font-size:15px;">🧬 Active IVF Stimulation</h3>
           <span class="badge badge-gold">${activeIVF.length}</span>
         </div>
         ${activeIVF.length ? activeIVF.map(p => {
-          const rows = p.ivf?.stimRows || [];
-          const last = rows[rows.length - 1];
+          const rows = p.ivf?.stimRows || []; const last = rows[rows.length - 1];
           return `
             <div class="list-row" onclick="openPatientProfile('${p.id}', 'ivf')">
               <div>
                 <strong>${esc(p.name)}</strong> <span style="font-size:12px;color:var(--text-muted);">(${p.age}y)</span>
-                <div style="font-size:12px;color:var(--text-muted);">
-                  ${last ? `Last: Day ${esc(last.day)} • ET ${esc(last.et)}mm • ${esc(last.drug)}` : "Baseline Workup / Ready to start"}
-                </div>
+                <div style="font-size:12px;color:var(--text-muted);">${last ? `Day ${esc(last.day)} • ET ${esc(last.et)}mm • ${esc(last.drug)}` : "Baseline Workup"}</div>
               </div>
-              <span class="badge badge-gold">IVF Chart →</span>
+              <span class="badge badge-gold">IVF →</span>
             </div>
           `;
-        }).join("") : `<div style="font-size:13px;color:var(--text-muted);padding:12px 0;">No active IVF stimulation cycles.</div>`}
+        }).join("") : `<div style="font-size:13px;color:var(--text-muted);padding:10px 0;">No active IVF stimulation cycles.</div>`}
       </div>
 
-      <!-- High-Risk Alerts -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size:15px;">🚨 High-Risk Clinical Alerts</h3>
+          <h3 style="font-size:15px;">🚨 High-Risk Alerts</h3>
           <span class="badge badge-red">${highRisk.length}</span>
         </div>
         ${highRisk.length ? highRisk.map(p => `
@@ -973,34 +966,27 @@ function renderDashboard() {
                 ${p.risks.map(r => `<span class="badge badge-red">${esc(r)}</span>`).join("")}
               </div>
             </div>
-            <span style="font-size:12px;color:var(--text-muted);">View →</span>
+            <span style="font-size:12px;color:var(--text-muted);">→</span>
           </div>
-        `).join("") : `<div style="font-size:13px;color:var(--text-muted);padding:12px 0;">No high-risk flags recorded.</div>`}
+        `).join("") : `<div style="font-size:13px;color:var(--text-muted);padding:10px 0;">No high-risk flags recorded.</div>`}
       </div>
     </div>
   `;
 }
 
-/* ==========================================================================
-   6. ALL PATIENTS DIRECTORY
-   ========================================================================== */
 function renderPatientsDirectory() {
   return `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-      <h2 style="font-size:20px; font-weight:800;">All Patients Directory (${State.patients.length})</h2>
-      <button class="btn btn-primary" onclick="openPatientModal()">+ New Patient</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h2 style="font-size:19px; font-weight:800;">Patients Directory (${State.patients.length})</h2>
+      <button class="btn btn-primary btn-sm" onclick="openPatientModal()">+ New Patient</button>
     </div>
     <div class="card table-wrap">
       <table>
-        <thead>
-          <tr>
-            <th>ID</th><th>Patient Name</th><th>Age / Blood</th><th>Phone</th><th>Obs Formula</th><th>Category</th><th>Risk Flags</th><th>Next Visit</th>
-          </tr>
-        </thead>
+        <thead><tr><th>ID</th><th>Patient Name</th><th>Age / Blood</th><th>Phone</th><th>Obs</th><th>Category</th><th>Risk Flags</th><th>Next Visit</th></tr></thead>
         <tbody>
           ${State.patients.length ? State.patients.map(p => `
             <tr style="cursor:pointer;" onclick="openPatientProfile('${p.id}')">
-              <td><code style="font-size:12px;">${esc(p.id)}</code></td>
+              <td><code style="font-size:11.5px;">${esc(p.id)}</code></td>
               <td><strong>${esc(p.name)}</strong><div style="font-size:11.5px;color:var(--text-muted);">Partner: ${esc(p.partner || "—")}</div></td>
               <td>${p.age}y • <strong>${esc(p.bloodGroup || "—")}</strong></td>
               <td>${esc(p.phone)}</td>
@@ -1009,67 +995,51 @@ function renderPatientsDirectory() {
               <td>${(p.risks || []).map(r => `<span class="badge badge-red" style="margin:1px;">${esc(r)}</span>`).join("") || "—"}</td>
               <td>${formatDate(p.nextFollowup)}</td>
             </tr>
-          `).join("") : `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">No patients yet. Click "+ New Patient" or "Load 3 Sample Patients".</td></tr>`}
+          `).join("") : `<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--text-muted);">No patients yet.</td></tr>`}
         </tbody>
       </table>
     </div>
   `;
 }
 
-/* ==========================================================================
-   7. MODULE 2: UNIFIED 360° PATIENT PROFILE
-   ========================================================================== */
-function getActivePatient() {
-  return State.patients.find(p => p.id === State.activePatientId);
-}
+function getActivePatient() { return State.patients.find(p => p.id === State.activePatientId); }
 
 function renderPatientProfile() {
   const p = getActivePatient();
-  if (!p) return `<div class="card">Patient not found. <button class="btn btn-outline" onclick="navigate('dashboard')">Go Home</button></div>`;
-
+  if (!p) return `<div class="card">Patient not found. <button class="btn btn-outline" onclick="navigate('dashboard')">Home</button></div>`;
   const anc = calcPregnancy(p.anc?.lmp);
 
   return `
-    <div style="margin-bottom:12px;">
-      <button class="btn btn-outline btn-sm" onclick="navigate('dashboard')">← Back to Dashboard</button>
+    <div style="margin-bottom:10px;">
+      <button class="btn btn-outline btn-sm" onclick="navigate('dashboard')">← Dashboard</button>
     </div>
-
-    <!-- 360° HEADER CARD -->
     <div class="patient-hero">
       <div>
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <h2>${esc(p.name)}</h2>
           <span class="obs-pill">${esc(p.obsFormula || "Obs N/A")}</span>
           ${p.bloodGroup ? `<span class="badge badge-red">🩸 ${esc(p.bloodGroup)}</span>` : ""}
           ${anc ? `<span class="badge badge-emerald">🤰 ${anc.gaText} • EDD ${anc.eddFormatted}</span>` : ""}
         </div>
         <div class="patient-meta">
-          <span>🆔 ${esc(p.id)}</span>
-          <span>🎂 ${p.age} yrs</span>
-          <span>📞 ${esc(p.phone)}</span>
-          <span>💑 Partner: ${esc(p.partner || "—")}</span>
-          <span>⚠️ Allergies: <strong style="color:#fde68a;">${esc(p.allergies || "NKDA")}</strong></span>
+          <span>🆔 ${esc(p.id)}</span><span>🎂 ${p.age}y</span><span>📞 ${esc(p.phone)}</span>
+          <span>💑 ${esc(p.partner || "—")}</span>
+          <span>⚠️ <strong style="color:#fde68a;">${esc(p.allergies || "NKDA")}</strong></span>
         </div>
-        ${(p.risks || []).length ? `
-          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
-            ${p.risks.map(r => `<span class="badge badge-red">🚨 ${esc(r)}</span>`).join("")}
-          </div>
-        ` : ""}
+        ${(p.risks || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">${p.risks.map(r => `<span class="badge badge-red">🚨 ${esc(r)}</span>`).join("")}</div>` : ""}
       </div>
-
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button class="btn btn-wa btn-sm" onclick="openWhatsAppModal()">💬 WhatsApp</button>
-        <button class="btn btn-outline btn-sm" onclick="openPatientModal('${p.id}')">✏️ Edit Info</button>
+        <button class="btn btn-glass btn-sm" onclick="openPatientModal('${p.id}')">✏️ Edit</button>
         <button class="btn btn-danger btn-sm" onclick="deleteCurrentPatient()">🗑️</button>
       </div>
     </div>
 
-    <!-- INSTANT 1-CLICK TABS -->
     <div class="tabs">
-      <button class="tab-btn ${State.activeTab==='overview'?'active':''}" onclick="switchTab('overview')">📜 Overview & Timeline (${(p.visits||[]).length})</button>
-      <button class="tab-btn ${State.activeTab==='anc'?'active':''}" onclick="switchTab('anc')">🤰 ANC Pregnancy Tracker</button>
-      <button class="tab-btn ${State.activeTab==='ivf'?'active':''}" onclick="switchTab('ivf')">🧬 IVF & Follicular Chart</button>
-      <button class="tab-btn ${State.activeTab==='rx'?'active':''}" onclick="switchTab('rx')">✍️ Quick Rx & Visit Pad</button>
+      <button class="tab-btn ${State.activeTab==='overview'?'active':''}" onclick="switchTab('overview')">📜 Timeline (${(p.visits||[]).length})</button>
+      <button class="tab-btn ${State.activeTab==='anc'?'active':''}" onclick="switchTab('anc')">🤰 ANC Tracker</button>
+      <button class="tab-btn ${State.activeTab==='ivf'?'active':''}" onclick="switchTab('ivf')">🧬 IVF Chart</button>
+      <button class="tab-btn ${State.activeTab==='rx'?'active':''}" onclick="switchTab('rx')">✍️ Quick Rx</button>
     </div>
 
     <div id="patientTabContent">
@@ -1080,465 +1050,253 @@ function renderPatientProfile() {
     </div>
   `;
 }
+function switchTab(tab) { State.activeTab = tab; render(); }
 
-function switchTab(tab) {
-  State.activeTab = tab;
-  render();
-}
-
-/* --- TAB 1: OVERVIEW & TIMELINE --- */
 function renderTabOverview(p) {
   const visits = [...(p.visits || [])].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   return `
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-      <h3 style="font-size:16px;">Chronological Clinical Timeline</h3>
-      <button class="btn btn-primary btn-sm" onclick="switchTab('rx')">+ Log New Visit / Rx</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-size:15px;">Clinical Timeline</h3>
+      <button class="btn btn-primary btn-sm" onclick="switchTab('rx')">+ Log Visit / Rx</button>
     </div>
-    ${visits.length ? visits.map((v, idx) => `
+    ${visits.length ? visits.map(v => `
       <div class="timeline-item">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-          <div>
-            <strong>${formatDate(v.date)}</strong>
-            <span class="badge badge-blue" style="margin-left:8px;">${esc(v.diagnosis || "Routine Consultation")}</span>
-          </div>
-          <button class="btn btn-outline btn-sm" onclick="printVisitRx('${v.id}')">🖨️ Print Rx PDF</button>
+          <div><strong>${formatDate(v.date)}</strong> <span class="badge badge-blue" style="margin-left:6px;">${esc(v.diagnosis || "Consultation")}</span></div>
+          <button class="btn btn-outline btn-sm" onclick="printVisitRx('${v.id}')">🖨️ Print Rx</button>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--navy-700); background:#f8fafc; padding:8px 12px; border-radius:8px; margin-bottom:8px;">
-          <span><strong>BP:</strong> ${esc(v.bp || "—")}</span>
-          <span><strong>Weight:</strong> ${esc(v.weight ? v.weight + " kg" : "—")}</span>
-          <span><strong>Hb:</strong> ${esc(v.hb ? v.hb + " g/dL" : "—")}</span>
-          ${v.nextFollowup ? `<span><strong>Next Visit:</strong> ${formatDate(v.nextFollowup)}</span>` : ""}
+        <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:12px; color:var(--navy-700); background:#f8fafc; padding:8px 12px; border-radius:8px; margin-bottom:8px;">
+          <span><strong>BP:</strong> ${esc(v.bp || "—")}</span><span><strong>Wt:</strong> ${esc(v.weight ? v.weight + " kg" : "—")}</span><span><strong>Hb:</strong> ${esc(v.hb ? v.hb + " g/dL" : "—")}</span>
+          ${v.nextFollowup ? `<span><strong>Next:</strong> ${formatDate(v.nextFollowup)}</span>` : ""}
         </div>
-        ${v.usg ? `<div style="font-size:13px; margin-bottom:6px;"><strong>USG / Clinical Note:</strong> ${esc(v.usg)}</div>` : ""}
+        ${v.usg ? `<div style="font-size:13px; margin-bottom:6px;"><strong>USG / Note:</strong> ${esc(v.usg)}</div>` : ""}
         ${v.rx ? `<div style="font-size:13px; white-space:pre-line; background:#fffdf7; border:1px solid #f3e8c8; padding:10px; border-radius:8px;"><strong>Rx:</strong>\n${esc(v.rx)}</div>` : ""}
       </div>
-    `).join("") : `<div class="card" style="text-align:center;color:var(--text-muted);padding:30px;">No visits logged yet. Switch to <strong>Quick Rx & Visit Pad</strong> to record the first consultation.</div>`}
+    `).join("") : `<div class="card" style="text-align:center;color:var(--text-muted);padding:26px;">No visits logged yet. Tap <strong>Quick Rx</strong> to record a visit.</div>`}
   `;
 }
 
-/* --- TAB 2: ANC (PREGNANCY) TRACKER --- */
 function renderTabANC(p) {
   const ancData = p.anc || { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) };
   const calc = calcPregnancy(ancData.lmp);
-
   return `
-    <div class="card" style="margin-bottom:16px;">
-      <div class="form-grid" style="align-items:end;">
-        <div class="field">
-          <label>Last Menstrual Period (LMP)</label>
-          <input type="date" class="input" id="ancLmpInput" value="${esc(ancData.lmp || "")}" onchange="updateAncLmp(this.value)" />
-        </div>
-        <div class="field">
-          <label>Expected Delivery Date (EDD)</label>
-          <input class="input" readonly value="${calc ? calc.eddFormatted : 'Enter LMP'}" style="background:#f8fafc; font-weight:700; color:var(--emerald);" />
-        </div>
-        <div class="field">
-          <label>Current Gestational Age</label>
-          <input class="input" readonly value="${calc ? calc.gaText : '—'}" style="background:#f8fafc; font-weight:700;" />
-        </div>
-        <div class="field">
-          <label>Trimester</label>
-          <input class="input" readonly value="${calc ? calc.trimester : '—'}" style="background:#f8fafc; font-weight:700; color:var(--gold);" />
-        </div>
+    <div class="card" style="margin-bottom:14px;">
+      <div class="form-grid">
+        <div class="field"><label>Last Menstrual Period (LMP)</label><input type="date" class="input" value="${esc(ancData.lmp || "")}" onchange="updateAncLmp(this.value)" /></div>
+        <div class="field"><label>EDD</label><input class="input" readonly value="${calc ? calc.eddFormatted : 'Enter LMP'}" style="background:#f8fafc; font-weight:700; color:var(--emerald);" /></div>
+        <div class="field"><label>Gestational Age</label><input class="input" readonly value="${calc ? calc.gaText : '—'}" style="background:#f8fafc; font-weight:700;" /></div>
+        <div class="field"><label>Trimester</label><input class="input" readonly value="${calc ? calc.trimester : '—'}" style="background:#f8fafc; font-weight:700; color:#a67f18;" /></div>
       </div>
     </div>
-
     <div class="card">
-      <h3 style="font-size:15px; margin-bottom:12px;">🇮🇳 Indian OB/GYN ANC Milestones Checklist</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Status</th><th>Milestone</th><th>Notes / Result</th></tr></thead>
-          <tbody>
-            ${(ancData.milestones || INDIAN_ANC_MILESTONES).map((m, i) => `
-              <tr>
-                <td style="width:120px;">
-                  <button class="btn btn-sm ${m.done ? 'btn-primary' : 'btn-outline'}" onclick="toggleAncMilestone(${i})">
-                    ${m.done ? "✅ Done" : "⏳ Pending"}
-                  </button>
-                </td>
-                <td><strong>${esc(m.label)}</strong></td>
-                <td>
-                  <input class="input" value="${esc(m.note || "")}" placeholder="Enter scan/lab summary..." onchange="updateAncMilestoneNote(${i}, this.value)" />
-                </td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      </div>
+      <h3 style="font-size:15px; margin-bottom:12px;">🇮🇳 Indian OB/GYN ANC Milestones</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Status</th><th>Milestone</th><th>Notes / Result</th></tr></thead>
+        <tbody>
+          ${(ancData.milestones || INDIAN_ANC_MILESTONES).map((m, i) => `
+            <tr>
+              <td style="width:110px;"><button class="btn btn-sm ${m.done ? 'btn-primary' : 'btn-outline'}" onclick="toggleAncMilestone(${i})">${m.done ? "✅ Done" : "⏳ Pending"}</button></td>
+              <td><strong>${esc(m.label)}</strong></td>
+              <td><input class="input" value="${esc(m.note || "")}" placeholder="Enter result..." onchange="updateAncMilestoneNote(${i}, this.value)" /></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table></div>
     </div>
   `;
 }
+async function updateAncLmp(val) { const p = getActivePatient(); if (!p.anc) p.anc = { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) }; p.anc.lmp = val; await Storage.savePatient(p); toast("LMP updated"); render(); }
+async function toggleAncMilestone(i) { const p = getActivePatient(); if (!p.anc) p.anc = { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) }; p.anc.milestones[i].done = !p.anc.milestones[i].done; await Storage.savePatient(p); render(); }
+async function updateAncMilestoneNote(i, note) { const p = getActivePatient(); if (!p.anc) p.anc = { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) }; p.anc.milestones[i].note = note; await Storage.savePatient(p); toast("Saved"); }
 
-async function updateAncLmp(val) {
-  const p = getActivePatient();
-  if (!p.anc) p.anc = { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) };
-  p.anc.lmp = val;
-  await Storage.savePatient(p);
-  toast("LMP & EDD updated");
-  render();
-}
-
-async function toggleAncMilestone(idx) {
-  const p = getActivePatient();
-  if (!p.anc) p.anc = { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) };
-  p.anc.milestones[idx].done = !p.anc.milestones[idx].done;
-  await Storage.savePatient(p);
-  render();
-}
-
-async function updateAncMilestoneNote(idx, note) {
-  const p = getActivePatient();
-  if (!p.anc) p.anc = { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) };
-  p.anc.milestones[idx].note = note;
-  await Storage.savePatient(p);
-  toast("Milestone note saved");
-}
-
-/* --- TAB 3: IVF / INFERTILITY & FOLLICULAR MONITORING --- */
 function renderTabIVF(p) {
   const ivf = p.ivf || { female: {}, male: {}, stimRows: [], milestones: {} };
-  const f = ivf.female || {};
-  const m = ivf.male || {};
-  const ms = ivf.milestones || {};
-
+  const f = ivf.female || {}, m = ivf.male || {}, ms = ivf.milestones || {};
   return `
-    <div class="grid-2" style="margin-bottom:16px;">
-      <!-- Female Baseline -->
+    <div class="grid-2" style="margin-bottom:14px;">
       <div class="card">
-        <h3 style="font-size:15px; margin-bottom:12px;">👩 Female Baseline Workup</h3>
+        <h3 style="font-size:15px; margin-bottom:12px;">👩 Female Baseline</h3>
         <div class="form-grid">
-          <div class="field"><label>AMH (ng/mL)</label><input class="input" value="${esc(f.amh)}" onchange="saveIvfField('female','amh',this.value)" placeholder="e.g., 2.8" /></div>
-          <div class="field"><label>AFC (R / L)</label><input class="input" value="${esc(f.afc)}" onchange="saveIvfField('female','afc',this.value)" placeholder="e.g., 8 / 9" /></div>
-          <div class="field"><label>D2 FSH (mIU/mL)</label><input class="input" value="${esc(f.fsh)}" onchange="saveIvfField('female','fsh',this.value)" /></div>
-          <div class="field"><label>D2 LH (mIU/mL)</label><input class="input" value="${esc(f.lh)}" onchange="saveIvfField('female','lh',this.value)" /></div>
-          <div class="field"><label>TSH (µIU/mL)</label><input class="input" value="${esc(f.tsh)}" onchange="saveIvfField('female','tsh',this.value)" /></div>
-          <div class="field"><label>Prolactin (ng/mL)</label><input class="input" value="${esc(f.prolactin)}" onchange="saveIvfField('female','prolactin',this.value)" /></div>
+          <div class="field"><label>AMH (ng/mL)</label><input class="input" value="${esc(f.amh)}" onchange="saveIvfField('female','amh',this.value)" /></div>
+          <div class="field"><label>AFC (R/L)</label><input class="input" value="${esc(f.afc)}" onchange="saveIvfField('female','afc',this.value)" /></div>
+          <div class="field"><label>FSH</label><input class="input" value="${esc(f.fsh)}" onchange="saveIvfField('female','fsh',this.value)" /></div>
+          <div class="field"><label>LH</label><input class="input" value="${esc(f.lh)}" onchange="saveIvfField('female','lh',this.value)" /></div>
+          <div class="field"><label>TSH</label><input class="input" value="${esc(f.tsh)}" onchange="saveIvfField('female','tsh',this.value)" /></div>
+          <div class="field"><label>Prolactin</label><input class="input" value="${esc(f.prolactin)}" onchange="saveIvfField('female','prolactin',this.value)" /></div>
         </div>
-        <div class="field"><label>HSG / Hysteroscopy / Laparoscopy</label><input class="input" value="${esc(f.hsg)}" onchange="saveIvfField('female','hsg',this.value)" placeholder="e.g., B/L tubes patent, cavity normal" /></div>
+        <div class="field"><label>HSG / Hysteroscopy</label><input class="input" value="${esc(f.hsg)}" onchange="saveIvfField('female','hsg',this.value)" /></div>
       </div>
-
-      <!-- Male Baseline -->
       <div class="card">
         <h3 style="font-size:15px; margin-bottom:12px;">👨 Male Semen Analysis</h3>
         <div class="form-grid">
-          <div class="field"><label>Volume (mL)</label><input class="input" value="${esc(m.volume)}" onchange="saveIvfField('male','volume',this.value)" placeholder="e.g., 2.5" /></div>
-          <div class="field"><label>Count (million/mL)</label><input class="input" value="${esc(m.count)}" onchange="saveIvfField('male','count',this.value)" placeholder="e.g., 42" /></div>
-          <div class="field"><label>Progressive Motility (%)</label><input class="input" value="${esc(m.motility)}" onchange="saveIvfField('male','motility',this.value)" placeholder="e.g., 45%" /></div>
-          <div class="field"><label>Normal Morphology (%)</label><input class="input" value="${esc(m.morphology)}" onchange="saveIvfField('male','morphology',this.value)" placeholder="e.g., 5%" /></div>
+          <div class="field"><label>Volume (mL)</label><input class="input" value="${esc(m.volume)}" onchange="saveIvfField('male','volume',this.value)" /></div>
+          <div class="field"><label>Count (M/mL)</label><input class="input" value="${esc(m.count)}" onchange="saveIvfField('male','count',this.value)" /></div>
+          <div class="field"><label>Motility (%)</label><input class="input" value="${esc(m.motility)}" onchange="saveIvfField('male','motility',this.value)" /></div>
+          <div class="field"><label>Morphology (%)</label><input class="input" value="${esc(m.morphology)}" onchange="saveIvfField('male','morphology',this.value)" /></div>
         </div>
-        <div class="field"><label>DFI / Remarks</label><input class="input" value="${esc(m.notes)}" onchange="saveIvfField('male','notes',this.value)" placeholder="Normozoospermia / OAT / DFI %" /></div>
+        <div class="field"><label>DFI / Remarks</label><input class="input" value="${esc(m.notes)}" onchange="saveIvfField('male','notes',this.value)" /></div>
       </div>
     </div>
-
-    <!-- Stimulation & Follicular Chart -->
-    <div class="card" style="margin-bottom:16px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
-        <h3 style="font-size:15px;">📈 Stimulation & Follicular Monitoring Chart</h3>
-        <button class="btn btn-primary btn-sm" onclick="addStimRow()">+ Add Monitoring Day</button>
+    <div class="card" style="margin-bottom:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="font-size:15px;">📈 Follicular Monitoring Chart</h3>
+        <button class="btn btn-primary btn-sm" onclick="addStimRow()">+ Add Day</button>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Day</th><th>Date</th><th>Drug/Dose</th><th>Right Ovary</th><th>Left Ovary</th><th>ET (mm)</th><th>E2 / P4</th><th></th></tr></thead>
+        <tbody>
+          ${(ivf.stimRows || []).length ? ivf.stimRows.map((row, idx) => `
             <tr>
-              <th>Cycle Day</th><th>Date</th><th>Drug / Dose (rFSH/HMG)</th><th>Right Ovary (mm)</th><th>Left Ovary (mm)</th><th>ET (mm) & Pattern</th><th>E2 / P4</th><th></th>
+              <td style="width:74px;"><input class="input" value="${esc(row.day)}" onchange="updateStimRow(${idx},'day',this.value)" /></td>
+              <td><input type="date" class="input" value="${esc(row.date)}" onchange="updateStimRow(${idx},'date',this.value)" /></td>
+              <td><input class="input" value="${esc(row.drug)}" onchange="updateStimRow(${idx},'drug',this.value)" /></td>
+              <td><input class="input" value="${esc(row.right)}" onchange="updateStimRow(${idx},'right',this.value)" /></td>
+              <td><input class="input" value="${esc(row.left)}" onchange="updateStimRow(${idx},'left',this.value)" /></td>
+              <td><input class="input" value="${esc(row.et)}" onchange="updateStimRow(${idx},'et',this.value)" /></td>
+              <td><input class="input" value="${esc(row.hormones)}" onchange="updateStimRow(${idx},'hormones',this.value)" /></td>
+              <td><button class="btn btn-danger btn-sm" onclick="deleteStimRow(${idx})">✕</button></td>
             </tr>
-          </thead>
-          <tbody>
-            ${(ivf.stimRows || []).length ? ivf.stimRows.map((row, idx) => `
-              <tr>
-                <td style="width:80px;"><input class="input" value="${esc(row.day)}" onchange="updateStimRow(${idx},'day',this.value)" placeholder="D2" /></td>
-                <td><input type="date" class="input" value="${esc(row.date)}" onchange="updateStimRow(${idx},'date',this.value)" /></td>
-                <td><input class="input" value="${esc(row.drug)}" onchange="updateStimRow(${idx},'drug',this.value)" placeholder="rFSH 225 IU" /></td>
-                <td><input class="input" value="${esc(row.right)}" onchange="updateStimRow(${idx},'right',this.value)" placeholder="14,15,17" /></td>
-                <td><input class="input" value="${esc(row.left)}" onchange="updateStimRow(${idx},'left',this.value)" placeholder="13,16,18" /></td>
-                <td><input class="input" value="${esc(row.et)}" onchange="updateStimRow(${idx},'et',this.value)" placeholder="9.2 Trilaminar" /></td>
-                <td><input class="input" value="${esc(row.hormones)}" onchange="updateStimRow(${idx},'hormones',this.value)" placeholder="E2 1850 / P4 0.8" /></td>
-                <td><button class="btn btn-danger btn-sm" onclick="deleteStimRow(${idx})">✕</button></td>
-              </tr>
-            `).join("") : `<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:18px;">No stimulation rows added yet. Click "+ Add Monitoring Day".</td></tr>`}
-          </tbody>
-        </table>
-      </div>
+          `).join("") : `<tr><td colspan="8" style="text-align:center;color:var(--text-muted);padding:16px;">No monitoring days added.</td></tr>`}
+        </tbody>
+      </table></div>
     </div>
-
-    <!-- Cycle Milestones -->
     <div class="card">
-      <h3 style="font-size:15px; margin-bottom:12px;">🎯 IVF Cycle Milestones & Embryology</h3>
+      <h3 style="font-size:15px; margin-bottom:12px;">🎯 Cycle Milestones</h3>
       <div class="form-grid">
-        <div class="field"><label>Trigger Shot (Drug, Date & Time)</label><input class="input" value="${esc(ms.trigger)}" onchange="saveIvfField('milestones','trigger',this.value)" placeholder="Dual Trigger 10:30 PM" /></div>
-        <div class="field"><label>OPU Date & Oocytes Retrieved</label><input class="input" value="${esc(ms.opu)}" onchange="saveIvfField('milestones','opu',this.value)" placeholder="12 MII retrieved" /></div>
-        <div class="field"><label>Fertilization / Blastocyst Grade (Gardner)</label><input class="input" value="${esc(ms.blast)}" onchange="saveIvfField('milestones','blast',this.value)" placeholder="2x 4AA, 2x 4AB" /></div>
+        <div class="field"><label>Trigger Shot (Date/Time)</label><input class="input" value="${esc(ms.trigger)}" onchange="saveIvfField('milestones','trigger',this.value)" /></div>
+        <div class="field"><label>OPU & Oocytes</label><input class="input" value="${esc(ms.opu)}" onchange="saveIvfField('milestones','opu',this.value)" /></div>
+        <div class="field"><label>Blastocyst Grade (Gardner)</label><input class="input" value="${esc(ms.blast)}" onchange="saveIvfField('milestones','blast',this.value)" /></div>
         <div class="field"><label>Embryo Transfer Date</label><input type="date" class="input" value="${esc(ms.etDate)}" onchange="saveIvfField('milestones','etDate',this.value)" /></div>
-        <div class="field"><label>Frozen Straws / Cryo Count</label><input class="input" value="${esc(ms.cryo)}" onchange="saveIvfField('milestones','cryo',this.value)" placeholder="3 Straws (4 Blasts)" /></div>
-        <div class="field"><label>β-hCG Result</label><input class="input" value="${esc(ms.bhcg)}" onchange="saveIvfField('milestones','bhcg',this.value)" placeholder="e.g., 420 mIU/mL (Positive)" /></div>
+        <div class="field"><label>Frozen Straws / Cryo</label><input class="input" value="${esc(ms.cryo)}" onchange="saveIvfField('milestones','cryo',this.value)" /></div>
+        <div class="field"><label>β-hCG Result</label><input class="input" value="${esc(ms.bhcg)}" onchange="saveIvfField('milestones','bhcg',this.value)" /></div>
       </div>
     </div>
   `;
 }
+async function saveIvfField(sec, k, v) { const p = getActivePatient(); if (!p.ivf) p.ivf = { female: {}, male: {}, stimRows: [], milestones: {} }; if (!p.ivf[sec]) p.ivf[sec] = {}; p.ivf[sec][k] = v; await Storage.savePatient(p); toast("Saved"); }
+async function addStimRow() { const p = getActivePatient(); if (!p.ivf) p.ivf = { female: {}, male: {}, stimRows: [], milestones: {} }; p.ivf.stimRows.push({ day: "D" + (p.ivf.stimRows.length * 2 + 2), date: todayISO(), drug: "", right: "", left: "", et: "", hormones: "" }); await Storage.savePatient(p); render(); }
+async function updateStimRow(i, k, v) { const p = getActivePatient(); p.ivf.stimRows[i][k] = v; await Storage.savePatient(p); }
+async function deleteStimRow(i) { const p = getActivePatient(); p.ivf.stimRows.splice(i, 1); await Storage.savePatient(p); render(); }
 
-async function saveIvfField(section, key, val) {
-  const p = getActivePatient();
-  if (!p.ivf) p.ivf = { female: {}, male: {}, stimRows: [], milestones: {} };
-  if (!p.ivf[section]) p.ivf[section] = {};
-  p.ivf[section][key] = val;
-  await Storage.savePatient(p);
-  toast("IVF record saved");
-}
-
-async function addStimRow() {
-  const p = getActivePatient();
-  if (!p.ivf) p.ivf = { female: {}, male: {}, stimRows: [], milestones: {} };
-  p.ivf.stimRows.push({ day: "D" + (p.ivf.stimRows.length * 2 + 2), date: todayISO(), drug: "", right: "", left: "", et: "", hormones: "" });
-  await Storage.savePatient(p);
-  render();
-}
-
-async function updateStimRow(idx, key, val) {
-  const p = getActivePatient();
-  p.ivf.stimRows[idx][key] = val;
-  await Storage.savePatient(p);
-}
-
-async function deleteStimRow(idx) {
-  const p = getActivePatient();
-  p.ivf.stimRows.splice(idx, 1);
-  await Storage.savePatient(p);
-  render();
-}
-
-/* --- TAB 4: QUICK RX & VISIT PAD --- */
 function renderTabRx(p) {
   return `
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h3 style="font-size:16px;">✍️ Quick Consultation & Prescription Pad</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <h3 style="font-size:15px;">✍️ Quick Consultation & Rx</h3>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <span style="font-size:12px; color:var(--text-muted); align-self:center;">1-Tap Rx Templates:</span>
-          <button class="btn btn-outline btn-sm" onclick="applyRxTemplate('anc')">🤰 ANC Standard</button>
-          <button class="btn btn-outline btn-sm" onclick="applyRxTemplate('anemia')">🩸 Low Hb / Anemia</button>
+          <button class="btn btn-outline btn-sm" onclick="applyRxTemplate('anc')">🤰 ANC</button>
+          <button class="btn btn-outline btn-sm" onclick="applyRxTemplate('anemia')">🩸 Anemia</button>
           <button class="btn btn-outline btn-sm" onclick="applyRxTemplate('pcos')">🌸 PCOS</button>
-          <button class="btn btn-outline btn-sm" onclick="applyRxTemplate('ivf_luteal')">🧬 IVF Luteal Support</button>
+          <button class="btn btn-outline btn-sm" onclick="applyRxTemplate('ivf_luteal')">🧬 IVF Luteal</button>
         </div>
       </div>
-
       <div class="form-grid">
-        <div class="field"><label>Visit Date</label><input type="date" class="input" id="rxDate" value="${todayISO()}" /></div>
-        <div class="field"><label>BP (mmHg)</label><input class="input" id="rxBp" placeholder="120/80" /></div>
-        <div class="field"><label>Weight (kg)</label><input type="number" step="0.1" class="input" id="rxWeight" placeholder="62.5" /></div>
-        <div class="field"><label>Hb (g/dL)</label><input type="number" step="0.1" class="input" id="rxHb" placeholder="11.4" /></div>
-        <div class="field"><label>Next Follow-up Date</label><input type="date" class="input" id="rxNextDate" /></div>
+        <div class="field"><label>Date</label><input type="date" class="input" id="rxDate" value="${todayISO()}" /></div>
+        <div class="field"><label>BP</label><input class="input" id="rxBp" placeholder="120/80" /></div>
+        <div class="field"><label>Weight (kg)</label><input type="number" step="0.1" class="input" id="rxWeight" /></div>
+        <div class="field"><label>Hb (g/dL)</label><input type="number" step="0.1" class="input" id="rxHb" /></div>
+        <div class="field"><label>Next Visit</label><input type="date" class="input" id="rxNextDate" /></div>
       </div>
-
-      <div class="field"><label>Diagnosis / Chief Complaint</label><input class="input" id="rxDiag" placeholder="e.g., G2P1L1 at 28w4d, GDM on diet control" /></div>
-      <div class="field"><label>Ultrasound / Clinical Examination Notes</label><textarea id="rxUsg" placeholder="SLIUF, Cephalic, FHR 144 bpm, AFI 13 cm, Placenta anterior..."></textarea></div>
-      <div class="field"><label>Prescription (Rx) & Clinical Advice</label><textarea id="rxText" style="min-height:140px;" placeholder="Type medications or click a 1-tap template above..."></textarea></div>
-
-      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-        <button class="btn btn-primary" onclick="saveVisitEntry(false)">💾 Save Visit to Timeline</button>
-        <button class="btn btn-navy" onclick="saveVisitEntry(true)">🖨️ Save & Print Clinic-Branded Rx PDF</button>
+      <div class="field"><label>Diagnosis</label><input class="input" id="rxDiag" placeholder="Diagnosis / Chief Complaint" /></div>
+      <div class="field"><label>Ultrasound / Clinical Note</label><textarea id="rxUsg"></textarea></div>
+      <div class="field"><label>Prescription (Rx)</label><textarea id="rxText" style="min-height:130px;"></textarea></div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
+        <button class="btn btn-primary" onclick="saveVisitEntry(false)">💾 Save Visit</button>
+        <button class="btn btn-navy" onclick="saveVisitEntry(true)">🖨️ Save & Print Rx PDF</button>
       </div>
     </div>
   `;
 }
-
-function applyRxTemplate(key) {
-  document.getElementById("rxText").value = RX_TEMPLATES[key];
-  toast("Template loaded");
-}
-
+function applyRxTemplate(k) { document.getElementById("rxText").value = RX_TEMPLATES[k]; toast("Template loaded"); }
 async function saveVisitEntry(printAfter) {
   const p = getActivePatient();
-  const visit = {
-    id: "V-" + Date.now(),
-    date: document.getElementById("rxDate").value || todayISO(),
-    bp: document.getElementById("rxBp").value.trim(),
-    weight: document.getElementById("rxWeight").value.trim(),
-    hb: document.getElementById("rxHb").value.trim(),
-    nextFollowup: document.getElementById("rxNextDate").value,
+  const v = {
+    id: "V-" + Date.now(), date: document.getElementById("rxDate").value || todayISO(),
+    bp: document.getElementById("rxBp").value.trim(), weight: document.getElementById("rxWeight").value.trim(),
+    hb: document.getElementById("rxHb").value.trim(), nextFollowup: document.getElementById("rxNextDate").value,
     diagnosis: document.getElementById("rxDiag").value.trim() || "Clinical Follow-up",
-    usg: document.getElementById("rxUsg").value.trim(),
-    rx: document.getElementById("rxText").value.trim()
+    usg: document.getElementById("rxUsg").value.trim(), rx: document.getElementById("rxText").value.trim()
   };
-
-  if (!p.visits) p.visits = [];
-  p.visits.unshift(visit);
-  if (visit.nextFollowup) p.nextFollowup = visit.nextFollowup;
-
-  await Storage.savePatient(p);
-  toast("Visit logged to patient timeline");
-
-  if (printAfter) {
-    printVisitRx(visit.id);
-  }
+  if (!p.visits) p.visits = []; p.visits.unshift(v);
+  if (v.nextFollowup) p.nextFollowup = v.nextFollowup;
+  await Storage.savePatient(p); toast("Visit saved");
+  if (printAfter) printVisitRx(v.id);
   switchTab("overview");
 }
-
 function printVisitRx(visitId) {
-  const p = getActivePatient();
-  const v = (p.visits || []).find(x => x.id === visitId);
-  if (!v) return;
-  const s = State.settings;
-  const anc = calcPregnancy(p.anc?.lmp);
-
+  const p = getActivePatient(), v = (p.visits || []).find(x => x.id === visitId); if (!v) return;
+  const s = State.settings, anc = calcPregnancy(p.anc?.lmp);
   document.getElementById("printArea").innerHTML = `
-    <div style="border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:flex-start;">
-      <div>
-        <h1 style="font-size:20px; color:#0f172a; margin-bottom:2px;">${esc(s.clinicName)}</h1>
-        <div style="font-weight:700; font-size:14px;">${esc(s.doctorName)}</div>
-        <div style="font-size:12px; color:#334155;">${esc(s.degree)}</div>
-        <div style="font-size:11.5px; color:#475569;">Reg. No.: ${esc(s.regNo)}</div>
-      </div>
-      <div style="text-align:right; font-size:12px; color:#334155; max-width:260px;">
-        <div>${esc(s.address)}</div>
-        <div style="margin-top:4px;"><strong>Ph:</strong> ${esc(s.phone)}</div>
-      </div>
+    <div style="border-bottom:2px solid #0f172a; padding-bottom:12px; margin-bottom:16px; display:flex; justify-content:space-between;">
+      <div><h1 style="font-size:20px;">${esc(s.clinicName)}</h1><div style="font-weight:700;">${esc(s.doctorName)}</div><div style="font-size:12px;">${esc(s.degree)}</div><div style="font-size:11.5px;">Reg: ${esc(s.regNo)}</div></div>
+      <div style="text-align:right; font-size:12px; max-width:260px;"><div>${esc(s.address)}</div><div><strong>Ph:</strong> ${esc(s.phone)}</div></div>
     </div>
-
     <div style="display:flex; justify-content:space-between; background:#f8fafc; border:1px solid #cbd5e1; padding:10px 14px; border-radius:6px; margin-bottom:14px; font-size:12.5px;">
-      <div>
-        <strong>Patient:</strong> ${esc(p.name)} (${p.age}y) &nbsp;|&nbsp; <strong>ID:</strong> ${esc(p.id)}<br/>
-        <strong>Obs:</strong> ${esc(p.obsFormula || "—")} &nbsp;|&nbsp; <strong>Blood:</strong> ${esc(p.bloodGroup || "—")} ${anc ? `&nbsp;|&nbsp; <strong>GA:</strong> ${anc.gaText} (EDD: ${anc.eddFormatted})` : ""}
-      </div>
-      <div style="text-align:right;">
-        <strong>Date:</strong> ${formatDate(v.date)}<br/>
-        <strong>BP:</strong> ${esc(v.bp || "—")} | <strong>Wt:</strong> ${esc(v.weight || "—")}kg | <strong>Hb:</strong> ${esc(v.hb || "—")}
-      </div>
+      <div><strong>Patient:</strong> ${esc(p.name)} (${p.age}y) | <strong>ID:</strong> ${esc(p.id)}<br/><strong>Obs:</strong> ${esc(p.obsFormula || "—")} | <strong>Blood:</strong> ${esc(p.bloodGroup || "—")} ${anc ? `| <strong>GA:</strong> ${anc.gaText}` : ""}</div>
+      <div style="text-align:right;"><strong>Date:</strong> ${formatDate(v.date)}<br/><strong>BP:</strong> ${esc(v.bp || "—")} | <strong>Wt:</strong> ${esc(v.weight || "—")}kg | <strong>Hb:</strong> ${esc(v.hb || "—")}</div>
     </div>
-
     <div style="margin-bottom:12px;"><strong>Diagnosis:</strong> ${esc(v.diagnosis)}</div>
-    ${v.usg ? `<div style="margin-bottom:12px;"><strong>USG / Clinical Findings:</strong> ${esc(v.usg)}</div>` : ""}
-
-    <div style="margin-top:16px; margin-bottom:24px;">
-      <div style="font-size:18px; font-weight:800; margin-bottom:8px;">Rx</div>
-      <div style="white-space:pre-line; line-height:1.7; font-size:13.5px;">${esc(v.rx || "No medications prescribed.")}</div>
-    </div>
-
-    ${v.nextFollowup ? `<div style="margin-top:16px; font-weight:700;">Next Follow-up: ${formatDate(v.nextFollowup)}</div>` : ""}
-
-    <div style="margin-top:48px; text-align:right;">
-      <div style="font-weight:700;">${esc(s.doctorName)}</div>
-      <div style="font-size:11.5px; color:#475569;">${esc(s.degree)}</div>
-    </div>
+    ${v.usg ? `<div style="margin-bottom:12px;"><strong>USG / Findings:</strong> ${esc(v.usg)}</div>` : ""}
+    <div style="margin-top:16px; margin-bottom:24px;"><div style="font-size:18px; font-weight:800; margin-bottom:8px;">Rx</div><div style="white-space:pre-line; line-height:1.7;">${esc(v.rx)}</div></div>
+    ${v.nextFollowup ? `<div style="font-weight:700;">Next Follow-up: ${formatDate(v.nextFollowup)}</div>` : ""}
+    <div style="margin-top:48px; text-align:right;"><div style="font-weight:700;">${esc(s.doctorName)}</div><div style="font-size:11.5px;">${esc(s.degree)}</div></div>
   `;
   window.print();
 }
 
-/* ==========================================================================
-   8. MODULE 3: 1-TAP WHATSAPP COMMUNICATION (EN / MR / HI)
-   ========================================================================== */
-function openWhatsAppModal() {
-  State.waLang = "en";
-  State.waTemplate = "followup";
-  updateWaLangButtons();
-  applyWaTemplate("followup");
-  document.getElementById("waModalBackdrop").classList.add("open");
-}
-
-function setWaLang(lang) {
-  State.waLang = lang;
-  updateWaLangButtons();
-  applyWaTemplate(State.waTemplate);
-}
-
-function updateWaLangButtons() {
-  ["en", "mr", "hi"].forEach(l => {
-    const btn = document.getElementById("waLang-" + l);
-    btn.className = "btn btn-sm " + (State.waLang === l ? "btn-navy" : "btn-outline");
-  });
-}
-
+function openWhatsAppModal() { State.waLang = "en"; State.waTemplate = "followup"; updateWaLangButtons(); applyWaTemplate("followup"); document.getElementById("waModalBackdrop").classList.add("open"); }
+function setWaLang(l) { State.waLang = l; updateWaLangButtons(); applyWaTemplate(State.waTemplate); }
+function updateWaLangButtons() { ["en", "mr", "hi"].forEach(l => document.getElementById("waLang-" + l).className = "btn btn-sm " + (State.waLang === l ? "btn-navy" : "btn-outline")); }
 function applyWaTemplate(type) {
-  State.waTemplate = type;
-  const p = getActivePatient();
-  const s = State.settings;
-  const nextDt = formatDate(p.nextFollowup);
-  const lastVisit = (p.visits || [])[0];
-  const trigger = p.ivf?.milestones?.trigger || "as scheduled";
-
-  const templates = {
+  State.waTemplate = type; const p = getActivePatient(), s = State.settings, nextDt = formatDate(p.nextFollowup), lastV = (p.visits || [])[0], trig = p.ivf?.milestones?.trigger || "as scheduled";
+  const t = {
     en: {
-      followup: `Hello ${p.name},\n\nThis is a reminder from ${s.clinicName} (${s.doctorName}) for your upcoming follow-up / ultrasound scan scheduled on ${nextDt}.\n\nPlease bring your previous reports and prescription file.\nClinic Ph: ${s.phone}`,
-      ivf: `Hello ${p.name},\n\nImportant IVF Cycle Reminder from ${s.clinicName}:\nTrigger / Follicular Study: ${trigger}.\nPlease take your injection strictly on time and report to the clinic as advised.\n\nCall ${s.phone} for any urgent queries.`,
-      summary: `Hello ${p.name},\n\nVisit Summary from ${s.clinicName} (${s.doctorName}):\nDiagnosis: ${lastVisit?.diagnosis || "Follow-up"}\n\nRx:\n${lastVisit?.rx || "Continue advised medications."}\n\nNext Visit: ${nextDt}`
+      followup: `Hello ${p.name},\n\nReminder from ${s.clinicName} (${s.doctorName}) for your follow-up / ultrasound scan on ${nextDt}.\nPlease bring your previous reports.\nPh: ${s.phone}`,
+      ivf: `Hello ${p.name},\n\nIVF Cycle Reminder (${s.clinicName}):\nTrigger / Follicular Study: ${trig}.\nPlease follow the exact timing.\nPh: ${s.phone}`,
+      summary: `Hello ${p.name},\n\nVisit Summary (${s.clinicName}):\nDiagnosis: ${lastV?.diagnosis || "Follow-up"}\n\nRx:\n${lastV?.rx || "Continue advised medications."}\n\nNext Visit: ${nextDt}`
     },
     mr: {
-      followup: `नमस्कार ${p.name},\n\n${s.clinicName} (${s.doctorName}) तर्फे आठवण: तुमची पुढील तपासणी / सोनोग्राफी दिनांक ${nextDt} रोजी नियोजित आहे.\n\nकृपया येताना जुने रिपोर्ट्स व फाईल सोबत आणावी.\nसंपर्क: ${s.phone}`,
-      ivf: `नमस्कार ${p.name},\n\n${s.clinicName} तर्फे महत्त्वाची IVF सूचना:\nTrigger इंजेक्शन / Follicular Study वेळ: ${trigger}.\nकृपया इंजेक्शन अचूक वेळेत घ्यावे व दिलेल्या वेळेत क्लिनिकमध्ये यावे.\nसंपर्क: ${s.phone}`,
-      summary: `नमस्कार ${p.name},\n\n${s.clinicName} (${s.doctorName}) तपासणी सारांश:\nनिदान: ${lastVisit?.diagnosis || "नियमित तपासणी"}\n\nऔषधोपचार (Rx):\n${lastVisit?.rx || "सांगितलेली औषधे नियमित घ्यावीत."}\n\nपुढील भेट: ${nextDt}`
+      followup: `नमस्कार ${p.name},\n\n${s.clinicName} (${s.doctorName}) तर्फे आठवण: तुमची पुढील तपासणी / सोनोग्राफी दिनांक ${nextDt} रोजी आहे.\nकृपया जुने रिपोर्ट्स सोबत आणावे.\nसंपर्क: ${s.phone}`,
+      ivf: `नमस्कार ${p.name},\n\n${s.clinicName} तर्फे महत्त्वाची IVF सूचना:\nTrigger / Follicular Study: ${trig}.\nकृपया इंजेक्शन अचूक वेळेत घ्यावे.\nसंपर्क: ${s.phone}`,
+      summary: `नमस्कार ${p.name},\n\n${s.clinicName} तपासणी सारांश:\nनिदान: ${lastV?.diagnosis || "तपासणी"}\n\nऔषधोपचार (Rx):\n${lastV?.rx || "औषधे नियमित घ्यावीत."}\n\nपुढील भेट: ${nextDt}`
     },
     hi: {
-      followup: `नमस्ते ${p.name},\n\n${s.clinicName} (${s.doctorName}) से रिमाइंडर: आपका अगला फॉलो-अप / सोनोग्राफी ${nextDt} को निर्धारित है।\n\nकृपया अपनी पिछली रिपोर्ट्स और फाइल साथ लाएं।\nसंपर्क: ${s.phone}`,
-      ivf: `नमस्ते ${p.name},\n\n${s.clinicName} से महत्वपूर्ण IVF सूचना:\nTrigger इंजेक्शन / Follicular Study: ${trigger}।\nकृपया इंजेक्शन ठीक समय पर लें और बताए गए समय पर क्लिनिक आएं।\nसंपर्क: ${s.phone}`,
-      summary: `नमस्ते ${p.name},\n\n${s.clinicName} (${s.doctorName}) विज़िट सारांश:\nनिदान: ${lastVisit?.diagnosis || "फॉलो-अप"}\n\nदवाइयाँ (Rx):\n${lastVisit?.rx || "बताई गई दवाइयाँ जारी रखें।"}\n\nअगली विज़िट: ${nextDt}`
+      followup: `नमस्ते ${p.name},\n\n${s.clinicName} (${s.doctorName}) से रिमाइंडर: आपका अगला फॉलो-अप / सोनोग्राफी ${nextDt} को है।\nकृपया पिछली रिपोर्ट्स साथ लाएं।\nसंपर्क: ${s.phone}`,
+      ivf: `नमस्ते ${p.name},\n\n${s.clinicName} से IVF सूचना:\nTrigger / Follicular Study: ${trig}।\nकृपया इंजेक्शन ठीक समय पर लें।\nसंपर्क: ${s.phone}`,
+      summary: `नमस्ते ${p.name},\n\n${s.clinicName} विज़िट सारांश:\nनिदान: ${lastV?.diagnosis || "फॉलो-अप"}\n\nदवाइयाँ (Rx):\n${lastV?.rx || "दवाइयाँ जारी रखें।"}\n\nअगली विज़िट: ${nextDt}`
     }
   };
-  document.getElementById("waMessageBox").value = templates[State.waLang][type];
+  document.getElementById("waMessageBox").value = t[State.waLang][type];
 }
-
 function sendWhatsAppNow() {
-  const p = getActivePatient();
-  let phone = (p.phone || "").replace(/\D/g, "");
-  if (phone.length === 10) phone = "91" + phone;
-  const text = encodeURIComponent(document.getElementById("waMessageBox").value);
-  window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+  const p = getActivePatient(); let phone = (p.phone || "").replace(/\D/g, ""); if (phone.length === 10) phone = "91" + phone;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(document.getElementById("waMessageBox").value)}`, "_blank");
 }
 
-/* ==========================================================================
-   9. MODULE 4: OB/GYN & IVF QUICK CALCULATORS
-   ========================================================================== */
-function runLmpCalc() {
-  const res = calcPregnancy(document.getElementById("calcLmp").value);
-  document.getElementById("calcLmpOut").innerHTML = res
-    ? `EDD: ${res.eddFormatted} • GA: ${res.gaText} (${res.trimester})`
-    : "";
-}
-
+function runLmpCalc() { const r = calcPregnancy(document.getElementById("calcLmp").value); document.getElementById("calcLmpOut").textContent = r ? `EDD: ${r.eddFormatted} • GA: ${r.gaText} (${r.trimester})` : ""; }
 function runHcgCalc() {
-  const v1 = parseFloat(document.getElementById("hcg1").value);
-  const v2 = parseFloat(document.getElementById("hcg2").value);
-  const hrs = parseFloat(document.getElementById("hcgHours").value);
-  const out = document.getElementById("calcHcgOut");
+  const v1 = +document.getElementById("hcg1").value, v2 = +document.getElementById("hcg2").value, hrs = +document.getElementById("hcgHours").value, out = document.getElementById("calcHcgOut");
   if (!v1 || !v2 || !hrs || v1 <= 0 || v2 <= 0) { out.textContent = ""; return; }
-  if (v2 <= v1) {
-    out.style.color = "var(--danger)";
-    out.textContent = `Declining / Plateauing β-hCG (${(((v2 - v1) / v1) * 100).toFixed(1)}%) — Evaluate for non-viable / ectopic.`;
-    return;
-  }
+  if (v2 <= v1) { out.style.color = "var(--danger)"; out.textContent = `Declining (${(((v2 - v1) / v1) * 100).toFixed(1)}%)`; return; }
   const dt = (hrs * Math.LN2) / Math.log(v2 / v1);
-  const pct48 = (Math.pow(v2 / v1, 48 / hrs) - 1) * 100;
   out.style.color = dt <= 72 ? "var(--emerald)" : "var(--warning)";
-  out.textContent = `Doubling Time: ${dt.toFixed(1)} hrs • 48h Rise: +${pct48.toFixed(1)}%`;
+  out.textContent = `Doubling Time: ${dt.toFixed(1)} hrs`;
 }
-
 function runGanzoniCalc() {
-  const wt = parseFloat(document.getElementById("ganWt").value);
-  const act = parseFloat(document.getElementById("ganAct").value);
-  const tgt = parseFloat(document.getElementById("ganTgt").value);
-  const store = parseFloat(document.getElementById("ganStore").value) || 0;
-  const out = document.getElementById("calcGanOut");
-  if (!wt || !act || !tgt) { out.textContent = ""; return; }
-  const deficit = Math.max(0, wt * (tgt - act) * 2.4 + store);
-  out.textContent = `Total Iron Deficit: ${Math.round(deficit)} mg elemental iron`;
+  const wt = +document.getElementById("ganWt").value, act = +document.getElementById("ganAct").value, tgt = +document.getElementById("ganTgt").value, store = +document.getElementById("ganStore").value || 0;
+  document.getElementById("calcGanOut").textContent = wt && act && tgt ? `Total Iron Deficit: ${Math.round(Math.max(0, wt * (tgt - act) * 2.4 + store))} mg` : "";
 }
-
 function runBmiCalc() {
-  const wt = parseFloat(document.getElementById("bmiWt").value);
-  const ht = parseFloat(document.getElementById("bmiHt").value);
-  const out = document.getElementById("calcBmiOut");
+  const wt = +document.getElementById("bmiWt").value, ht = +document.getElementById("bmiHt").value, out = document.getElementById("calcBmiOut");
   if (!wt || !ht) { out.textContent = ""; return; }
   const bmi = wt / Math.pow(ht / 100, 2);
-  let cat = "Normal";
-  if (bmi < 18.5) cat = "Underweight";
-  else if (bmi >= 25 && bmi < 30) cat = "Overweight";
-  else if (bmi >= 30) cat = "Obese";
+  const cat = bmi < 18.5 ? "Underweight" : bmi < 25 ? "Normal" : bmi < 30 ? "Overweight" : "Obese";
   out.style.color = cat === "Normal" ? "var(--emerald)" : "var(--warning)";
   out.textContent = `BMI: ${bmi.toFixed(1)} kg/m² (${cat})`;
 }
 
-/* ==========================================================================
-   10. PATIENT CRUD, CLINIC SETTINGS & BACKUP/RESTORE
-   ========================================================================== */
 function openPatientModal(editId = null) {
+  toggleSidebar(false);
   const p = editId ? State.patients.find(x => x.id === editId) : null;
   document.getElementById("patientModalTitle").textContent = p ? "Edit Patient Profile" : "New Patient Registration";
   document.getElementById("pmId").value = p ? p.id : "";
@@ -1551,270 +1309,136 @@ function openPatientModal(editId = null) {
   document.getElementById("pmCategory").value = p ? p.category || "ANC" : "ANC";
   document.getElementById("pmNextFollowup").value = p ? p.nextFollowup || "" : todayISO();
   document.getElementById("pmAllergies").value = p ? p.allergies || "" : "";
-
   State.selectedRisks = p ? [...(p.risks || [])] : [];
   renderRiskChips();
   document.getElementById("patientModalBackdrop").classList.add("open");
 }
-
 function renderRiskChips() {
   document.getElementById("riskCheckboxes").innerHTML = RISK_OPTIONS.map(r => {
     const active = State.selectedRisks.includes(r);
     return `<button type="button" class="btn btn-sm ${active ? 'btn-danger' : 'btn-outline'}" onclick="toggleRiskChip('${r}')">${active ? '✓ ' : '+ '}${r}</button>`;
   }).join("");
 }
-
-function toggleRiskChip(r) {
-  if (State.selectedRisks.includes(r)) State.selectedRisks = State.selectedRisks.filter(x => x !== r);
-  else State.selectedRisks.push(r);
-  renderRiskChips();
-}
+function toggleRiskChip(r) { State.selectedRisks = State.selectedRisks.includes(r) ? State.selectedRisks.filter(x => x !== r) : [...State.selectedRisks, r]; renderRiskChips(); }
 
 async function savePatientForm() {
-  const name = document.getElementById("pmName").value.trim();
-  const age = document.getElementById("pmAge").value.trim();
-  const phone = document.getElementById("pmPhone").value.trim();
-  if (!name || !age || !phone) { alert("Please enter Patient Name, Age, and Phone."); return; }
-
+  const name = document.getElementById("pmName").value.trim(), age = document.getElementById("pmAge").value.trim(), phone = document.getElementById("pmPhone").value.trim();
+  if (!name || !age || !phone) { alert("Enter Name, Age, and Phone."); return; }
   const existingId = document.getElementById("pmId").value;
-  const existing = existingId ? State.patients.find(x => x.id === existingId) : null;
-
-  const patient = existing ? { ...existing } : {
-    id: "PT-" + Math.floor(10000 + Math.random() * 90000),
-    visits: [],
+  const patient = existingId ? { ...State.patients.find(x => x.id === existingId) } : {
+    id: "PT-" + Math.floor(10000 + Math.random() * 90000), visits: [],
     anc: { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) },
     ivf: { female: {}, male: {}, stimRows: [], milestones: {} }
   };
-
-  patient.name = name;
-  patient.age = Number(age);
-  patient.phone = phone;
-  patient.bloodGroup = document.getElementById("pmBlood").value;
-  patient.partner = document.getElementById("pmPartner").value.trim();
-  patient.obsFormula = document.getElementById("pmObs").value.trim();
-  patient.category = document.getElementById("pmCategory").value;
-  patient.nextFollowup = document.getElementById("pmNextFollowup").value;
-  patient.allergies = document.getElementById("pmAllergies").value.trim();
-  patient.risks = [...State.selectedRisks];
-
-  await Storage.savePatient(patient);
-  State.patients = await Storage.getAllPatients();
-  closeModal("patientModalBackdrop");
-  toast("Patient profile saved");
-  openPatientProfile(patient.id);
+  Object.assign(patient, {
+    name, age: Number(age), phone, bloodGroup: document.getElementById("pmBlood").value,
+    partner: document.getElementById("pmPartner").value.trim(), obsFormula: document.getElementById("pmObs").value.trim(),
+    category: document.getElementById("pmCategory").value, nextFollowup: document.getElementById("pmNextFollowup").value,
+    allergies: document.getElementById("pmAllergies").value.trim(), risks: [...State.selectedRisks]
+  });
+  await Storage.savePatient(patient); State.patients = await Storage.getAllPatients();
+  closeModal("patientModalBackdrop"); toast("Patient saved"); openPatientProfile(patient.id);
 }
-
 async function deleteCurrentPatient() {
-  const p = getActivePatient();
-  if (!p || !confirm(`Delete ${p.name}'s complete medical file permanently?`)) return;
-  await Storage.deletePatient(p.id);
-  State.patients = await Storage.getAllPatients();
-  toast("Patient record deleted");
-  navigate("dashboard");
+  const p = getActivePatient(); if (!p || !confirm(`Delete ${p.name} permanently?`)) return;
+  await Storage.deletePatient(p.id); State.patients = await Storage.getAllPatients(); toast("Deleted"); navigate("dashboard");
 }
-
 function openSettingsModal() {
+  toggleSidebar(false);
   const s = State.settings;
-  document.getElementById("setDocName").value = s.doctorName;
-  document.getElementById("setDegree").value = s.degree;
-  document.getElementById("setRegNo").value = s.regNo;
-  document.getElementById("setClinicName").value = s.clinicName;
-  document.getElementById("setPhone").value = s.phone;
-  document.getElementById("setAddress").value = s.address;
+  document.getElementById("setDocName").value = s.doctorName; document.getElementById("setDegree").value = s.degree;
+  document.getElementById("setRegNo").value = s.regNo; document.getElementById("setClinicName").value = s.clinicName;
+  document.getElementById("setPhone").value = s.phone; document.getElementById("setAddress").value = s.address;
   document.getElementById("settingsModalBackdrop").classList.add("open");
 }
-
 async function saveClinicSettings() {
   State.settings = {
     doctorName: document.getElementById("setDocName").value.trim() || DEFAULT_SETTINGS.doctorName,
-    degree: document.getElementById("setDegree").value.trim(),
-    regNo: document.getElementById("setRegNo").value.trim(),
+    degree: document.getElementById("setDegree").value.trim(), regNo: document.getElementById("setRegNo").value.trim(),
     clinicName: document.getElementById("setClinicName").value.trim() || DEFAULT_SETTINGS.clinicName,
-    phone: document.getElementById("setPhone").value.trim(),
-    address: document.getElementById("setAddress").value.trim()
+    phone: document.getElementById("setPhone").value.trim(), address: document.getElementById("setAddress").value.trim()
   };
-  await Storage.saveSettings(State.settings);
-  closeModal("settingsModalBackdrop");
-  toast("Clinic settings saved");
-  render();
+  await Storage.saveSettings(State.settings); closeModal("settingsModalBackdrop"); toast("Settings saved"); render();
 }
-
-function openBackupModal() {
-  document.getElementById("backupModalBackdrop").classList.add("open");
-}
-
-function downloadFile(content, filename, type) {
-  const blob = new Blob([content], { type });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
-function exportFullBackup() {
-  const payload = { exportedAt: new Date().toISOString(), settings: State.settings, patients: State.patients };
-  downloadFile(JSON.stringify(payload, null, 2), `OBGYN_Clinic_Backup_${todayISO()}.json`, "application/json");
-  toast("Full JSON backup downloaded");
-}
-
+function openBackupModal() { toggleSidebar(false); document.getElementById("backupModalBackdrop").classList.add("open"); }
+function downloadFile(content, filename, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], { type })); a.download = filename; a.click(); }
+function exportFullBackup() { downloadFile(JSON.stringify({ exportedAt: new Date().toISOString(), settings: State.settings, patients: State.patients }, null, 2), `OBGYN_Backup_${todayISO()}.json`, "application/json"); toast("Backup downloaded"); }
 function exportPatientsCSV() {
-  const headers = ["ID", "Name", "Age", "Phone", "BloodGroup", "Partner", "ObsFormula", "Category", "Risks", "Allergies", "NextFollowup"];
-  const rows = State.patients.map(p => [
-    p.id, p.name, p.age, p.phone, p.bloodGroup || "", p.partner || "", p.obsFormula || "",
-    p.category || "", (p.risks || []).join("; "), p.allergies || "", p.nextFollowup || ""
-  ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
-  downloadFile([headers.join(","), ...rows].join("\n"), `OBGYN_Patients_${todayISO()}.csv`, "text/csv;charset=utf-8;");
-  toast("CSV patient list exported");
+  const h = ["ID","Name","Age","Phone","BloodGroup","Partner","ObsFormula","Category","Risks","Allergies","NextFollowup"];
+  const rows = State.patients.map(p => [p.id,p.name,p.age,p.phone,p.bloodGroup||"",p.partner||"",p.obsFormula||"",p.category||"",(p.risks||[]).join("; "),p.allergies||"",p.nextFollowup||""].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(","));
+  downloadFile([h.join(","), ...rows].join("\n"), `OBGYN_Patients_${todayISO()}.csv`, "text/csv;charset=utf-8;"); toast("CSV exported");
 }
-
 async function importBackupJSON(e) {
-  const file = e.target.files[0];
-  if (!file) return;
+  const f = e.target.files[0]; if (!f) return;
   try {
-    const data = JSON.parse(await file.text());
-    if (!Array.isArray(data.patients)) throw new Error("Invalid backup format");
-    if (data.settings) {
-      State.settings = { ...DEFAULT_SETTINGS, ...data.settings };
-      await Storage.saveSettings(State.settings);
-    }
-    for (const p of data.patients) await Storage.savePatient(p);
-    State.patients = await Storage.getAllPatients();
-    closeModal("backupModalBackdrop");
-    toast(`Restored ${data.patients.length} patient records`);
-    render();
-  } catch (err) {
-    alert("Could not restore backup: " + err.message);
-  }
+    const d = JSON.parse(await f.text()); if (!Array.isArray(d.patients)) throw new Error("Invalid file");
+    if (d.settings) { State.settings = { ...DEFAULT_SETTINGS, ...d.settings }; await Storage.saveSettings(State.settings); }
+    for (const p of d.patients) await Storage.savePatient(p);
+    State.patients = await Storage.getAllPatients(); closeModal("backupModalBackdrop"); toast(`Restored ${d.patients.length} records`); render();
+  } catch (err) { alert("Error: " + err.message); }
   e.target.value = "";
 }
 
-/* ==========================================================================
-   11. MODULE 5: SAMPLE DEMO DATA (3 REALISTIC PATIENTS)
-   ========================================================================== */
 async function loadSamplePatients() {
-  const demoPatients = [
+  toggleSidebar(false);
+  const demo = [
     {
-      id: "DEMO-ANC01",
-      isDemo: true,
-      name: "Priya Deshmukh",
-      age: 31,
-      phone: "9822011111",
-      bloodGroup: "O-",
-      partner: "Rohan Deshmukh",
-      obsFormula: "G2P1L1A0",
-      category: "ANC",
-      nextFollowup: todayISO(),
-      allergies: "Sulfa Drugs",
-      risks: ["GDM", "Previous LSCS", "Rh-Negative", "Low Hb (Anemia)"],
-      anc: {
-        lmp: todayISO(-262), // ~37w3d, EDD in 18 days!
-        milestones: [
-          { id: "dating", label: "Dating & Viability Scan (6–9 wks)", done: true, note: "SLIUF 7w4d, FHR 156 bpm" },
-          { id: "nt", label: "NT Scan & Dual Marker (11–13+6 wks)", done: true, note: "NT 1.4mm, Low Risk" },
-          { id: "anomaly", label: "Anomaly Scan / TIFFA (18–20 wks)", done: true, note: "No gross anomaly, anterior placenta" },
-          { id: "gct", label: "GCT / DIPSI GDM Screening (24–28 wks)", done: true, note: "2h PP 154 mg/dL — GDM diagnosed, MNT started" },
-          { id: "tdap", label: "Tdap / Td Vaccination (27–36 wks)", done: true, note: "Tdap + Anti-D 300 mcg given at 28w" },
-          { id: "growth", label: "Growth & Color Doppler Scan (32–36 wks)", done: true, note: "EFW 2.9 kg, AFI 13 cm, Doppler normal" }
-        ]
-      },
+      id: "DEMO-ANC01", isDemo: true, name: "Priya Deshmukh", age: 31, phone: "9822011111", bloodGroup: "O-",
+      partner: "Rohan Deshmukh", obsFormula: "G2P1L1A0", category: "ANC", nextFollowup: todayISO(),
+      allergies: "Sulfa Drugs", risks: ["GDM", "Previous LSCS", "Rh-Negative", "Low Hb (Anemia)"],
+      anc: { lmp: todayISO(-262), milestones: [
+        { id: "dating", label: "Dating & Viability Scan (6–9 wks)", done: true, note: "SLIUF 7w4d, FHR 156 bpm" },
+        { id: "nt", label: "NT Scan & Dual Marker (11–13+6 wks)", done: true, note: "NT 1.4mm, Low Risk" },
+        { id: "anomaly", label: "Anomaly Scan / TIFFA (18–20 wks)", done: true, note: "No gross anomaly" },
+        { id: "gct", label: "GCT / DIPSI GDM Screening (24–28 wks)", done: true, note: "2h PP 154 mg/dL — MNT started" },
+        { id: "tdap", label: "Tdap / Td Vaccination (27–36 wks)", done: true, note: "Tdap + Anti-D given at 28w" },
+        { id: "growth", label: "Growth & Color Doppler Scan (32–36 wks)", done: true, note: "EFW 2.9 kg, AFI 13 cm" }
+      ]},
       ivf: { female: {}, male: {}, stimRows: [], milestones: {} },
-      visits: [
-        {
-          id: "DV-1", date: todayISO(-7), bp: "124/80", weight: "68.5", hb: "9.8",
-          nextFollowup: todayISO(),
-          diagnosis: "G2P1L1 at 36w3d • Prev LSCS • GDM (MNT) • Rh-Neg",
-          usg: "Cephalic, FHR 142 bpm, Scar thickness 3.2mm, AFI 12.8 cm.",
-          rx: RX_TEMPLATES.anc
-        }
-      ]
+      visits: [{ id: "DV-1", date: todayISO(-7), bp: "124/80", weight: "68.5", hb: "9.8", nextFollowup: todayISO(), diagnosis: "G2P1L1 at 36w3d • Prev LSCS • GDM • Rh-Neg", usg: "Cephalic, FHR 142 bpm, Scar 3.2mm.", rx: RX_TEMPLATES.anc }]
     },
     {
-      id: "DEMO-IVF02",
-      isDemo: true,
-      name: "Ananya Kulkarni",
-      age: 34,
-      phone: "9822022222",
-      bloodGroup: "B+",
-      partner: "Siddharth Kulkarni",
-      obsFormula: "G0P0L0A0",
-      category: "IVF",
-      nextFollowup: todayISO(),
-      allergies: "NKDA",
-      risks: ["High-Risk IVF"],
+      id: "DEMO-IVF02", isDemo: true, name: "Ananya Kulkarni", age: 34, phone: "9822022222", bloodGroup: "B+",
+      partner: "Siddharth Kulkarni", obsFormula: "G0P0L0A0", category: "IVF", nextFollowup: todayISO(),
+      allergies: "NKDA", risks: ["High-Risk IVF"],
       anc: { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) },
       ivf: {
-        female: { amh: "1.9", afc: "6 / 7", fsh: "7.8", lh: "5.2", tsh: "2.1", prolactin: "14.2", hsg: "B/L Tubal Block, Hysteroscopy normal" },
+        female: { amh: "1.9", afc: "6 / 7", fsh: "7.8", lh: "5.2", tsh: "2.1", prolactin: "14.2", hsg: "B/L Tubal Block" },
         male: { volume: "2.4", count: "38", motility: "42%", morphology: "4%", notes: "Normozoospermia" },
         stimRows: [
-          { day: "D2", date: todayISO(-8), drug: "rFSH 225 IU", right: "6x <8mm", left: "7x <8mm", et: "4.1 Thin", hormones: "E2 42 / P4 0.3" },
-          { day: "D6", date: todayISO(-4), drug: "rFSH 225 + HMG 75", right: "11,12,12,13", left: "10,12,13,14", et: "7.6 Trilaminar", hormones: "E2 890 / P4 0.6" },
-          { day: "D9", date: todayISO(-1), drug: "Antagonist + HMG 150", right: "16,17,18,19", left: "15,17,18,20", et: "9.8 Trilaminar", hormones: "E2 2340 / P4 0.9" }
+          { day: "D2", date: todayISO(-8), drug: "rFSH 225 IU", right: "6x <8mm", left: "7x <8mm", et: "4.1 Thin", hormones: "E2 42" },
+          { day: "D6", date: todayISO(-4), drug: "rFSH 225 + HMG 75", right: "11,12,13", left: "10,12,14", et: "7.6 Trilaminar", hormones: "E2 890" },
+          { day: "D9", date: todayISO(-1), drug: "Antagonist + HMG 150", right: "16,18,19", left: "15,18,20", et: "9.8 Trilaminar", hormones: "E2 2340" }
         ],
-        milestones: {
-          trigger: `Dual Trigger (Decapeptyl 0.2 + hCG 5000) — ${formatDate(todayISO())} 10:30 PM`,
-          opu: "Scheduled in 35 hrs", blast: "Pending", etDate: "", cryo: "", bhcg: ""
-        }
+        milestones: { trigger: `Dual Trigger — ${formatDate(todayISO())} 10:30 PM`, opu: "Scheduled in 35 hrs", blast: "Pending", etDate: "", cryo: "", bhcg: "" }
       },
-      visits: [
-        {
-          id: "DV-2", date: todayISO(-1), bp: "118/76", weight: "59.0", hb: "12.1",
-          nextFollowup: todayISO(),
-          diagnosis: "Primary Infertility • Active Antagonist IVF Cycle (Day 9)",
-          usg: "Lead follicles 18–20mm B/L, ET 9.8mm Trilaminar. Ready for trigger.",
-          rx: "1. Dual Trigger tonight at 10:30 PM sharp\n2. NBM after midnight prior to OPU\n3. Tab. Azithromycin 500mg — 1 stat"
-        }
-      ]
+      visits: [{ id: "DV-2", date: todayISO(-1), bp: "118/76", weight: "59.0", hb: "12.1", nextFollowup: todayISO(), diagnosis: "Active Antagonist IVF Cycle (Day 9)", usg: "Lead follicles 18–20mm B/L, ET 9.8mm Trilaminar.", rx: "1. Dual Trigger tonight at 10:30 PM\n2. NBM after midnight" }]
     },
     {
-      id: "DEMO-PCOS03",
-      isDemo: true,
-      name: "Sneha Patil",
-      age: 26,
-      phone: "9822033333",
-      bloodGroup: "A+",
-      partner: "Amit Patil",
-      obsFormula: "G1P0L0A1",
-      category: "GYN",
-      nextFollowup: todayISO(7),
-      allergies: "NKDA",
-      risks: [],
+      id: "DEMO-PCOS03", isDemo: true, name: "Sneha Patil", age: 26, phone: "9822033333", bloodGroup: "A+",
+      partner: "Amit Patil", obsFormula: "G1P0L0A1", category: "GYN", nextFollowup: todayISO(7),
+      allergies: "NKDA", risks: [],
       anc: { lmp: "", milestones: JSON.parse(JSON.stringify(INDIAN_ANC_MILESTONES)) },
-      ivf: {
-        female: { amh: "6.4", afc: "14 / 15", fsh: "5.1", lh: "11.8", tsh: "2.6", prolactin: "16.0", hsg: "B/L patent" },
-        male: { volume: "3.0", count: "55", motility: "52%", morphology: "6%", notes: "Normal" },
-        stimRows: [], milestones: {}
-      },
-      visits: [
-        {
-          id: "DV-3", date: todayISO(-3), bp: "116/74", weight: "71.2", hb: "11.8",
-          nextFollowup: todayISO(7),
-          diagnosis: "PCOS with Secondary Infertility • Ovulation Induction",
-          usg: "B/L PCO morphology, Day 2 ET 4.5mm, no dominant cyst.",
-          rx: RX_TEMPLATES.pcos
-        }
-      ]
+      ivf: { female: { amh: "6.4", afc: "14 / 15", fsh: "5.1", lh: "11.8", tsh: "2.6", prolactin: "16.0", hsg: "B/L patent" }, male: { volume: "3.0", count: "55", motility: "52%", morphology: "6%", notes: "Normal" }, stimRows: [], milestones: {} },
+      visits: [{ id: "DV-3", date: todayISO(-3), bp: "116/74", weight: "71.2", hb: "11.8", nextFollowup: todayISO(7), diagnosis: "PCOS with Secondary Infertility", usg: "B/L PCO morphology, Day 2 ET 4.5mm.", rx: RX_TEMPLATES.pcos }]
     }
   ];
-
-  for (const p of demoPatients) await Storage.savePatient(p);
+  for (const p of demo) await Storage.savePatient(p);
   State.patients = await Storage.getAllPatients();
   toast("3 Sample Patients loaded!");
   navigate("dashboard");
 }
 
 async function clearDemoPatients() {
-  const demoIds = State.patients.filter(p => p.isDemo || p.id.startsWith("DEMO-")).map(p => p.id);
-  if (!demoIds.length) { toast("No demo patients to clear"); return; }
-  for (const id of demoIds) await Storage.deletePatient(id);
+  toggleSidebar(false);
+  const ids = State.patients.filter(p => p.isDemo || p.id.startsWith("DEMO-")).map(p => p.id);
+  if (!ids.length) { toast("No demo data to clear"); return; }
+  for (const id of ids) await Storage.deletePatient(id);
   State.patients = await Storage.getAllPatients();
-  toast("Demo patients cleared");
+  toast("Demo data cleared");
   navigate("dashboard");
 }
 
-/* ==========================================================================
-   12. BOOTSTRAP APP
-   ========================================================================== */
 (async function initApp() {
   await Storage.init();
   State.settings = await Storage.getSettings();
